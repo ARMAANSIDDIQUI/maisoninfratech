@@ -34,12 +34,12 @@ app.use(
 );
 
 const transporter = nodemailer.createTransport({
-  host: 'smtp.hostinger.com', // Hostinger SMTP server
-  port: 587, // SMTP port
-  secure: false, // false for other ports
+  host: process.env.EMAIL_HOST,
+  port: process.env.EMAIL_PORT,
+  secure: false,
   auth: {
-    user: 'maison@maisoninfratech.in', // your Hostinger email address
-    pass: 'Maison@2231' // your Hostinger email password
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
   }
 });
 
@@ -746,7 +746,7 @@ app.post("/processform", function (req, res) {
     .then(() => {
       // Define the email content
       const mailOptions = {
-        from: 'maison@maisoninfratech.in',
+        from: process.env.EMAIL_USER,
         to: 'testmail@maisoninfratech.in', // recipient's email address
         subject: 'Form Submission from your website',
         text: `Name: ${name}\nEmail: ${email}\nContact Number: ${contactnumber}\nMessage: ${message}`
