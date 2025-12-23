@@ -1,35 +1,38 @@
-const emailInput = document.getElementById("email");
-const phoneInput = document.getElementById("contact-number");
-const errorMessage = document.getElementById("errorMessage");
+document.addEventListener('DOMContentLoaded', () => {
+  const emailInput = document.getElementById("email");
+  const phoneInput = document.getElementById("contact-number");
+  const errorMessage = document.getElementById("errorMessage");
 
-emailInput.addEventListener("input", validateEmail);
-phoneInput.addEventListener("input", validatePhone);
-const phonePattern = /^\d{10}$/;
-const phoneValue = phoneInput.value.trim();
+  if (emailInput && phoneInput && errorMessage) {
+    emailInput.addEventListener("input", validateEmail);
+    phoneInput.addEventListener("input", validatePhone);
+    // const phonePattern = /^\d{10}$/; // Unused
+    // const phoneValue = phoneInput.value.trim(); // Unused
 
-function validateEmail() {
-const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+    function validateEmail() {
+      const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
 
-if (!emailPattern.test(emailInput.value)) {
-  errorMessage.style.visibility = "visible";
-  emailInput.style.borderColor = "red";
-} else {
-  errorMessage.style.visibility = "hidden";
-  emailInput.style.borderColor = "initial";
-}
-}
-function validatePhone() {
-const phonePattern = /^\+?\d{10,}$/;
-let phoneValue = phoneInput.value.trim();
+      if (!emailPattern.test(emailInput.value)) {
+        errorMessage.style.visibility = "visible";
+        emailInput.style.borderColor = "red";
+      } else {
+        errorMessage.style.visibility = "hidden";
+        emailInput.style.borderColor = "initial";
+      }
+    }
 
-// Remove non-numeric characters
-phoneValue = phoneValue.replace(/[^\d+]/g, '');
+    function validatePhone() {
+      // const phonePattern = /^\+?\d{10,}$/; // Unused inside
+      let phoneValue = phoneInput.value.trim();
 
-//   if (phoneValue.length > 10) {
-//     phoneValue = phoneValue.substr(0, 10);
-//   }
+      // Remove non-numeric characters
+      phoneValue = phoneValue.replace(/[^\d+]/g, '');
 
-phoneInput.value = phoneValue;
+      //   if (phoneValue.length > 10) {
+      //     phoneValue = phoneValue.substr(0, 10);
+      //   }
 
-
-}
+      phoneInput.value = phoneValue;
+    }
+  }
+});
