@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
     <!-- Google tag (gtag.js) -->
@@ -29,13 +30,16 @@
     <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <title>Maison Infratech - Real Estate Admin Dashboard</title>
-    <meta name="description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon.">
-    <meta name="keywords" content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
+    <meta name="description"
+        content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon.">
+    <meta name="keywords"
+        content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
     <link rel="canonical" href="https://maisoninfratech.in/mails" />
     <meta property="og:title" content="Maison Infratech - Real Estate Admin Dashboard" />
-    <meta property="og:description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
+    <meta property="og:description"
+        content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
     <meta property="og:url" content="https://maisoninfratech.in/mails" />
     <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
     <meta name="robots" content="noindex, nofollow" />
@@ -81,19 +85,35 @@
         integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
         crossorigin="anonymous"></script>
     <!-- <script src="js/loadMoreProjects.js"></script> -->
-    </head> 
-    <%- include("partials/navbar"); -%>
-<div class="container">
-    <h1 style="text-align: center;">Form Submission Details</h1>
+</head>
+<div class="admin-container">
+    <%- include("partials/admin-sidebar", {page: 'mails' }); -%>
+        <main class="main-content">
 
-    <div>
-        <div><strong>Name:</strong> <%= form.name %></div>
-        <div><strong>Email:</strong> <%= form.email %></div>
-        <div><strong>Number:</strong> <%= form.Number %></div>
-        <div><strong>Message:</strong> <%= form.message %></div>
-        <div><strong>Date:</strong> <%= form.timestamp.toDateString() %></div>
-        <div><strong>Time:</strong> <%= form.timestamp.toLocaleTimeString() %></div>
-        <a href="/mails" class="btn btn-primary mr2">Go Back</a>
-    </div>
-    
+            <h1 style="text-align: center;">Form Submission Details</h1>
+
+            <div>
+                <div><strong>Name:</strong>
+                    <%= form.name %>
+                </div>
+                <div><strong>Email:</strong>
+                    <%= form.email %>
+                </div>
+                <div><strong>Number:</strong>
+                    <%= form.Number %>
+                </div>
+                <div><strong>Message:</strong>
+                    <%= form.message %>
+                </div>
+                <div><strong>Date:</strong>
+                    <%= form.timestamp.toDateString() %>
+                </div>
+                <div><strong>Time:</strong>
+                    <%= form.timestamp.toLocaleTimeString() %>
+                </div>
+                <a href="/mails" class="btn btn-primary mr2">Go Back</a>
+            </div>
+
+</div>
+</main>
 </div>

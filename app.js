@@ -176,7 +176,7 @@ app.get("/about", function (req, res) {
 
 
 
-app.get("/upload-about-images", function (req, res) {
+app.get("/upload-about-images", requireAuth, function (req, res) {
   // Fetch all uploaded images from the About model
   About.find({}).exec()
     .then(images => {
@@ -190,7 +190,7 @@ app.get("/upload-about-images", function (req, res) {
 
 
 
-app.post("/upload-about-image", upload.single("image"), function (req, res) {
+app.post("/upload-about-image", requireAuth, upload.single("image"), function (req, res) {
   // Check if file was uploaded
   if (!req.file) {
     return res.status(400).send("Please upload an image.");
@@ -219,7 +219,7 @@ app.post("/upload-about-image", upload.single("image"), function (req, res) {
 
 
 
-app.post("/delete-about-image/:imageId", function (req, res) {
+app.post("/delete-about-image/:imageId", requireAuth, function (req, res) {
   const imageId = req.params.imageId;
   // Delete the image from the About model
   About.findByIdAndRemove(imageId)
@@ -849,7 +849,7 @@ app.post("/remove/:mailId", requireAuth, function (req, res) {
 
 
 
-app.get('/testimonials', async (req, res) => {
+app.get('/testimonials', requireAuth, async (req, res) => {
   try {
     // Fetch all testimonials from the database
     const testimonials = await Testi.find();
@@ -863,7 +863,7 @@ app.get('/testimonials', async (req, res) => {
 });
 
 
-app.get("/addtestimonial", (req, res) => {
+app.get("/addtestimonial", requireAuth, (req, res) => {
   res.render("addtesti", { page: 'testimonials' })
 })
 
@@ -873,7 +873,7 @@ app.get("/addtestimonial", (req, res) => {
 
 
 
-app.post('/add-testimonial', upload.single('image'), async (req, res) => {
+app.post('/add-testimonial', requireAuth, upload.single('image'), async (req, res) => {
   try {
     // Check if file was uploaded
     if (!req.file) {
@@ -903,7 +903,7 @@ app.post('/add-testimonial', upload.single('image'), async (req, res) => {
 });
 
 // GET endpoint to render the edit testimonial form with existing data
-app.get('/edit-testimonial/:id', (req, res) => {
+app.get('/edit-testimonial/:id', requireAuth, (req, res) => {
   const { id } = req.params;
 
   // Find the testimonial by ID
@@ -921,7 +921,7 @@ app.get('/edit-testimonial/:id', (req, res) => {
 
 
 // PUT endpoint to edit a testimonial
-app.post('/edit-testimonial/:id', (req, res) => {
+app.post('/edit-testimonial/:id', requireAuth, (req, res) => {
   const { id } = req.params;
   const { name, designation, company, message, state } = req.body;
 
@@ -936,7 +936,7 @@ app.post('/edit-testimonial/:id', (req, res) => {
 });
 
 // DELETE endpoint to delete a testimonial
-app.delete('/delete-testimonial/:id', (req, res) => {
+app.delete('/delete-testimonial/:id', requireAuth, (req, res) => {
   const { id } = req.params;
 
   Testi.findByIdAndDelete(id)
@@ -950,7 +950,7 @@ app.delete('/delete-testimonial/:id', (req, res) => {
 });
 // PUT endpoint to list or delist a testimonial
 // Endpoint for listing a testimonial
-app.put('/list-testimonial/:id', (req, res) => {
+app.put('/list-testimonial/:id', requireAuth, (req, res) => {
   const { id } = req.params;
 
   Testi.findByIdAndUpdate(id, { state: 1 }, { new: true })
@@ -964,7 +964,7 @@ app.put('/list-testimonial/:id', (req, res) => {
 });
 
 // Endpoint for delisting a testimonial
-app.put('/delist-testimonial/:id', (req, res) => {
+app.put('/delist-testimonial/:id', requireAuth, (req, res) => {
   const { id } = req.params;
 
   Testi.findByIdAndUpdate(id, { state: 0 }, { new: true })
@@ -995,7 +995,7 @@ app.get("/add-blog", requireAuth, function (req, res) {
   res.render("add-blog", { page: 'blogs' });
 });
 
-app.post("/compose-blog", upload.single("image"), function (req, res) {
+app.post("/compose-blog", requireAuth, upload.single("image"), function (req, res) {
   // Check if file was uploaded
   if (!req.file) {
     return res.status(400).send("Please upload an image.");
