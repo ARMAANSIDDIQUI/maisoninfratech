@@ -85,35 +85,41 @@
         integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
         crossorigin="anonymous"></script>
     <!-- <script src="js/loadMoreProjects.js"></script> -->
+    <link href="/css/admin.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<div class="admin-container">
-    <%- include("partials/admin-sidebar", {page: 'mails' }); -%>
-        <main class="main-content">
 
-            <h1 style="text-align: center;">Form Submission Details</h1>
+<body>
+    <div class="admin-container">
+        <%- include("partials/admin-sidebar", {page: 'mails' }); -%>
+            <main class="main-content">
 
-            <div>
-                <div><strong>Name:</strong>
-                    <%= form.name %>
-                </div>
-                <div><strong>Email:</strong>
-                    <%= form.email %>
-                </div>
-                <div><strong>Number:</strong>
-                    <%= form.Number %>
-                </div>
-                <div><strong>Message:</strong>
-                    <%= form.message %>
-                </div>
-                <div><strong>Date:</strong>
-                    <%= form.timestamp.toDateString() %>
-                </div>
-                <div><strong>Time:</strong>
-                    <%= form.timestamp.toLocaleTimeString() %>
-                </div>
-                <a href="/mails" class="btn btn-primary mr2">Go Back</a>
-            </div>
+                <h1 style="text-align: center;">Form Submission Details</h1>
 
-</div>
-</main>
-</div>
+                <div>
+                    <div><strong>Name:</strong>
+                        <%= form.name %>
+                    </div>
+                    <div><strong>Email:</strong>
+                        <%= form.email %>
+                    </div>
+                    <div><strong>Number:</strong>
+                        <%= form.Number %>
+                    </div>
+                    <div><strong>Message:</strong>
+                        <%= form.message %>
+                    </div>
+                    <div><strong>Date:</strong>
+                        <%= form.timestamp.toDateString() %>
+                    </div>
+                    <div><strong>Time:</strong>
+                        <%= form.timestamp.toLocaleTimeString() %>
+                    </div>
+                    <a href="/mails" class="btn btn-primary mr2">Go Back</a>
+                </div>
+
+            </main>
+    </div>
+</body>
+
+</html>
