@@ -35,312 +35,11 @@ a {
 }
 
 
-/* HEADER HAI YAHA PE  */
-
-.header {
-    /* position: fixed; */
-    width: 100%;
-    left: 0;
-    top: 0;
-    z-index: 999;
-    padding: 0px;
-    margin-top: 0;
-    /* padding: 15px 0; */
-}
-
-.header-main {
-    background-color: #fff;
-    display: flex;
-    justify-content: space-between;
-    /* padding: 15px 0; */
-    /* border-radius: 10px; */
-    box-shadow: 0 2px 5px rgb(0, 0, 0, 0.2);
-}
-
-.header .logo {
-    padding: 0;
-    margin-top: 1rem;
-    /* margin-right: 3rem; */
-}
-
-.header .logo2 {
-    padding: 0;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    margin-right: 3rem;
-    padding-top: 5px;
-}
-
-
-@media (max-width:767px) {
-
-    .header .logo2 {
-        min-height: 50px;
-
-    }
-}
-
-
-@media (max-width:1023px) {
-
-    .header .logo2 {
-        min-height: 50px;
-
-    }
-}
-
-@media (max-width:1600px) {
-
-    .header .logo2 {
-        min-height: 50px;
-
-    }
-}
+/* HEADER STYLES REMOVED - Inherited from index.css */
 
 
 
-.header .logo a {
-    font-size: 18px;
-    text-transform: capitalize;
-    color: #fff;
-    font-weight: 600;
-}
-
-.header .logo a img {
-    width: 100%;
-    height: 50px !important;
-    /* padding-right: 2rem !important; */
-}
-
-.header .nav-menu {
-    padding: 0 50px;
-    margin: 0 100px;
-}
-
-.header .menu>.menu-item {
-    display: inline-block;
-    margin-left: 10px;
-    position: relative;
-}
-
-.header .menu>.menu-item>a {
-    display: block;
-    text-decoration: none;
-    padding: 12px 0;
-    font-size: 18px;
-    color: #725e5e;
-    font-family: Gill Sans, sans-serif;
-    font-weight: 400;
-    transition: all 0.3s ease;
-}
-
-.header .menu>.menu-item>.sub-menu>.menu-item:hover>a,
-.header .menu>.menu-item:hover>a {
-    color: #f27430;
-}
-
-.header .menu>.menu-item>.sub-menu {
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    width: 220px;
-    position: absolute;
-    left: 0;
-    top: 100%;
-    background-color: #ffffff;
-    padding: 10px 0;
-    border-top: 3px solid #39b7ff;
-    transform: translateY(10px);
-    transition: all 0.3s ease;
-    opacity: 0;
-    visibility: hidden;
-}
-
-@media (min-width: 992px) {
-    .header .menu>.menu-item-has-children:hover>.sub-menu {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .header .menu>.menu-item-has-children:hover>a .plus:after {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-}
-
-.header .menu>.menu-item>.sub-menu>.menu-item {
-    display: block;
-}
-
-.header .menu>.menu-item>.sub-menu>.menu-item>a {
-    display: block;
-    padding: 10px 20px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #000000;
-    transition: all 0.3s ease;
-    text-transform: capitalize;
-}
-
-.header .open-nav-menu {
-    height: 34px;
-    width: 40px;
-    margin-right: 15px;
-    margin-top: 5px;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.header .open-nav-menu span {
-    display: block;
-    height: 3px;
-    width: 24px;
-    background-color: #39b7ff;
-    position: relative;
-}
-
-.header .open-nav-menu span:before,
-.header .open-nav-menu span:after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #39b7ff;
-    box-sizing: border-box;
-}
-
-.header .open-nav-menu span:before {
-    top: -7px;
-}
-
-.header .open-nav-menu span::after {
-    top: 7px;
-}
-
-.header .close-nav-menu {
-    height: 40px;
-    width: 40px;
-    background-color: #ffffff;
-    margin: 0 0 15px 15px;
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    justify-content: center;
-}
-
-.header .close-nav-menu img {
-    width: 16px;
-}
-
-.header .menu-overlay {
-    position: fixed;
-    z-index: 999;
-    background-color: rgba(0, 0, 0, 0.5);
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 100%;
-    visibility: hidden;
-    opacity: 0;
-    transition: all 0.3s ease;
-}
-
-.header .menu-overlay.active {
-    visibility: visible;
-    opacity: 1;
-}
-
-
-/* responsive ka sara material yaha pe hai  */
-
-@media (max-width: 1160px) {
-    .header .nav-menu {
-        position: fixed;
-        right: -300px;
-        visibility: hidden;
-        width: 280px;
-        height: 100%;
-        top: 0;
-        overflow-y: auto;
-        z-index: 1000;
-        padding: 15px 0;
-        background-color: #222222;
-        transition: all 0.5s ease;
-    }
-
-    .header .nav-menu.open {
-        visibility: visible;
-        right: -110px;
-    }
-
-    .header .menu>.menu-item {
-        display: block;
-        margin: 0;
-    }
-
-    .header .menu>.menu-item-has-children>a {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .header .menu>.menu-item>a {
-        color: #ffffff;
-        padding: 12px 15px;
-        border-bottom: 1px solid #333333;
-    }
-
-    .header .menu>.menu-item:first-child>a {
-        border-top: 1px solid #333333;
-    }
-
-    .header .menu>.menu-item>a .plus:before,
-    .header .menu>.menu-item>a .plus:after {
-        background-color: #ffffff
-    }
-
-    .header .menu>.menu-item-has-children.active>a .plus:after {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-
-    .header .menu>.menu-item>.sub-menu {
-        width: 100%;
-        position: relative;
-        opacity: 1;
-        visibility: visible;
-        border: none;
-        background-color: transparent;
-        box-shadow: none;
-        transform: translateY(0px);
-        padding: 0px;
-        left: auto;
-        top: auto;
-        max-height: 0;
-        overflow: hidden;
-    }
-
-    .header .menu>.menu-item>.sub-menu>.menu-item>a {
-        padding: 12px 45px;
-        color: #ffffff;
-        border-bottom: 1px solid #333333;
-    }
-
-    .header .close-nav-menu,
-    .header .open-nav-menu {
-        display: flex;
-    }
-}
-
-
-
-.ebat {
-    padding: 20px 30px;
-    text-decoration: none;
-    color: white;
-    background-color: #f27430;
-    /* font-weight: 600; */
-}
+/* .ebat styles removed - Inherited from index.css */
 
 /* The stater section is start form here  */
 
@@ -360,7 +59,7 @@ a {
 
 .listing-info-content {
     background: #edeff8;
-    
+
 }
 
 .main-dis-area {
@@ -571,7 +270,8 @@ a {
     text-align: center;
     margin: 7px;
 }
-.submitf1:hover{
+
+.submitf1:hover {
     color: #c98f30;
     background-color: #fff;
     border: 1px solid #c98f30;
@@ -592,7 +292,7 @@ a {
     margin: 7px;
 }
 
-.submitf2:hover{
+.submitf2:hover {
     color: #25D366;
     background-color: #fff;
     border: 1px solid #25D366;
@@ -621,7 +321,7 @@ a {
     border-radius: 0.3rem;
     padding: 20px;
     margin-bottom: 2rem;
-    
+
 }
 
 .make-me-white .widget-seprator {
@@ -986,7 +686,7 @@ a {
     list-style: none;
 }
 
-p{
+p {
     margin: 0;
 }
 
@@ -1069,11 +769,13 @@ option {
     min-height: 1.2em;
     padding: 0px 2px 1px;
 }
-  .select-container {
-        position: relative;
-        height: 30px; /* Adjust the height as per your needs */
-        overflow-y: auto;
-    }
+
+.select-container {
+    position: relative;
+    height: 30px;
+    /* Adjust the height as per your needs */
+    overflow-y: auto;
+}
 
 .select2-container {
     box-sizing: border-box;
@@ -1242,10 +944,12 @@ textarea.form-control {
     min-height: 234px;
 }
 
-@media (min-width: 992px) and (max-width: 1199px) {.main-data,
-.main-data .img-data {
-    min-height: auto;
-}
+@media (min-width: 992px) and (max-width: 1199px) {
+
+    .main-data,
+    .main-data .img-data {
+        min-height: auto;
+    }
 }
 
 .img-data,
@@ -1375,10 +1079,11 @@ textarea.form-control {
     width: 100%;
     padding: 0;
 }
+
 .recently-added {
-        list-style: none;
-            padding: 0;
-            margin: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .widget-inner-container.recently-added li {
@@ -1414,6 +1119,7 @@ textarea.form-control {
 .recently-added-desc h4 a {
     color: #20292f;
 }
+
 h1,
 h2,
 h3,
@@ -1438,8 +1144,9 @@ h6 {
     cursor: pointer;
     font-size: 15px;
 }
+
 /*============ the footer section is starts from here ============ */
-.quick-box{
+.quick-box {
     line-height: 1rem;
 
 }

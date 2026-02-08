@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
     <!-- Google tag (gtag.js) -->
@@ -29,13 +30,16 @@
     <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <title>Real Estate Blogs in Gurgaon - Maison Infratech</title>
-    <meta name="description" content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech">
-    <meta name="keywords" content="Gurgaon real estate blogs, property investment advice, real estate trends Gurgaon, Gurgaon property market, real estate news Gurgaon, Maison Infratech blogs" />
+    <meta name="description"
+        content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech">
+    <meta name="keywords"
+        content="Gurgaon real estate blogs, property investment advice, real estate trends Gurgaon, Gurgaon property market, real estate news Gurgaon, Maison Infratech blogs" />
     <link rel="canonical" href="https://maisoninfratech.in/blogs" />
     <meta property="og:title" content="Real Estate Blogs in Gurgaon - Maison Infratech" />
-    <meta property="og:description" content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech" />
+    <meta property="og:description"
+        content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech" />
     <meta property="og:url" content="https://maisoninfratech.in/blogs" />
     <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
     <meta name="robots" content="noindex, nofollow" />
@@ -75,7 +79,7 @@
     <link rel="stylesheet" href="/css/projects.css">
     <link rel="stylesheet" href="/css/index.css" />
 
-    
+
 
     <style>
         /* Custom CSS for increasing label font size */
@@ -89,70 +93,78 @@
             margin-bottom: 20px;
         }
     </style>
+    <link href="/css/admin.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<%- include("partials/navbar"); -%>
 
-    <div class="container">
-        <h1 class="my-4">Add New Blog</h1>
-        <form action="/compose-blog" method="POST" enctype="multipart/form-data">
-            <!-- Title -->
-            <div class="mb-3">
-                <label for="title" class="form-label">Title</label>
-                <input type="text" class="form-control" id="title" name="title" required>
-            </div>
-            <!-- Image Upload -->
-            <div class="mb-3">
-                <label for="image" class="form-label">Image</label>
-                <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
-            </div>
-            <!-- Content -->
-            <div class="mb-3">
-                <label for="heading1" class="form-label">Heading 1</label>
-                <input type="text" class="form-control" id="heading1" name="headings[]" required>
-            </div>
-            <div class="mb-3">
-                <label for="content1" class="form-label">Content Paragraph 1</label>
-                <textarea class="form-control" id="content1" name="content[]" rows="6" required></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="heading2" class="form-label">Heading 2</label>
-                <input type="text" class="form-control" id="heading2" name="headings[]" required>
-            </div>
-            <div class="mb-3">
-                <label for="content2" class="form-label">Content Paragraph 2</label>
-                <textarea class="form-control" id="content2" name="content[]" rows="6" required></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="heading3" class="form-label">Heading 3</label>
-                <input type="text" class="form-control" id="heading3" name="headings[]" required>
-            </div>
-            <div class="mb-3">
-                <label for="content3" class="form-label">Content Paragraph 3</label>
-                <textarea class="form-control" id="content3" name="content[]" rows="6" required></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="heading3" class="form-label">Heading 4</label>
-                <input type="text" class="form-control" id="heading3" name="headings[]" required>
-            </div>
-            <div class="mb-3">
-                <label for="content3" class="form-label">Content Paragraph 4</label>
-                <textarea class="form-control" id="content3" name="content[]" rows="6" required></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="heading3" class="form-label">Heading 5</label>
-                <input type="text" class="form-control" id="heading3" name="headings[]" required>
-            </div>
-            <div class="mb-3">
-                <label for="content3" class="form-label">Content Paragraph 5</label>
-                <textarea class="form-control" id="content3" name="content[]" rows="6" required></textarea>
-            </div>
-            <!-- YouTube Video Link -->
-            <div class="mb-6">
-                <label for="youtube" class="form-label">YouTube Video Link</label>
-                <input type="text" class="form-control" id="youtube" name="youtube">
-            </div>
-            <button type="submit" class="btn btn-primary submit-btn">Submit</button>
-        </form>
+<body>
+    <div class="admin-container">
+        <%- include("partials/admin-sidebar", {page: 'blogs' }); -%>
+            <main class="main-content">
+
+                <div class="container">
+                    <h1 class="my-4">Add New Blog</h1>
+                    <form action="/compose-blog" method="POST" enctype="multipart/form-data">
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="title" name="title" required>
+                        </div>
+                        <!-- Image Upload -->
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+                        </div>
+                        <!-- Content -->
+                        <div class="mb-3">
+                            <label for="heading1" class="form-label">Heading 1</label>
+                            <input type="text" class="form-control" id="heading1" name="headings[]" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content1" class="form-label">Content Paragraph 1</label>
+                            <textarea class="form-control" id="content1" name="content[]" rows="6" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="heading2" class="form-label">Heading 2</label>
+                            <input type="text" class="form-control" id="heading2" name="headings[]" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content2" class="form-label">Content Paragraph 2</label>
+                            <textarea class="form-control" id="content2" name="content[]" rows="6" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="heading3" class="form-label">Heading 3</label>
+                            <input type="text" class="form-control" id="heading3" name="headings[]" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content3" class="form-label">Content Paragraph 3</label>
+                            <textarea class="form-control" id="content3" name="content[]" rows="6" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="heading3" class="form-label">Heading 4</label>
+                            <input type="text" class="form-control" id="heading3" name="headings[]" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content3" class="form-label">Content Paragraph 4</label>
+                            <textarea class="form-control" id="content3" name="content[]" rows="6" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="heading3" class="form-label">Heading 5</label>
+                            <input type="text" class="form-control" id="heading3" name="headings[]" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content3" class="form-label">Content Paragraph 5</label>
+                            <textarea class="form-control" id="content3" name="content[]" rows="6" required></textarea>
+                        </div>
+                        <!-- YouTube Video Link -->
+                        <div class="mb-6">
+                            <label for="youtube" class="form-label">YouTube Video Link</label>
+                            <input type="text" class="form-control" id="youtube" name="youtube">
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+                    </form>
+                </div>
+            </main>
     </div>
 </body>
 

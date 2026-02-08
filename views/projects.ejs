@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
     <!-- Google tag (gtag.js) -->
@@ -29,13 +30,16 @@
     <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <title>Maison Infratech - Residential & Commercial Properties in Gurgaon</title>
-    <meta name="description" content="Explore a wide range of residential and commercial projects in Gurgaon. Find the best deals and detailed information on properties offered by Maison Infratech.">
-    <meta name="keywords" content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices, Residential properties, Commertial properties" />
+    <meta name="description"
+        content="Explore a wide range of residential and commercial projects in Gurgaon. Find the best deals and detailed information on properties offered by Maison Infratech.">
+    <meta name="keywords"
+        content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices, Residential properties, Commertial properties" />
     <link rel="canonical" href="https://maisoninfratech.in/projects" />
     <meta property="og:title" content="Maison Infratech - Residential & Commercial Properties in Gurgaon" />
-    <meta property="og:description" content="Explore a wide range of residential and commercial projects in Gurgaon. Find the best deals and detailed information on properties offered by Maison Infratech." />
+    <meta property="og:description"
+        content="Explore a wide range of residential and commercial projects in Gurgaon. Find the best deals and detailed information on properties offered by Maison Infratech." />
     <meta property="og:url" content="https://maisoninfratech.in/projects" />
     <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
     <meta name="robots" content="index, follow" />
@@ -69,7 +73,7 @@
         </script>
     <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
     <link rel="stylesheet" href="/css/property.css">
-    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/index.css?v=2" />
 
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="/css/intlTelInput.css">
@@ -90,8 +94,8 @@
             font-weight: bold;
         }
     </style>
-    </head>
-    <%- include("partials/navbar"); -%>
+</head>
+<%- include("partials/navbar"); -%>
 
     <section id="img1">
         <div class="container">
@@ -127,34 +131,35 @@
             <div class="container">
                 <div class="#load">
                     <div class="row row12">
-                        <% if (typeof noResults !== 'undefined' && noResults) { %>
+                        <% if (typeof noResults !=='undefined' && noResults) { %>
                             <div class="col-12 text-center">
                                 <p class="no-results">No Results Found</p>
                             </div>
-                        <% } else { %>
-                        <% posts.forEach(function(post){ %>
-                            <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 col-12 project">
-                                <div class="main-div">
-                                    <div class="main-data">
-                                        <div class="img-data">
-                                            <a class="clr-black" href="/posts/<%=post._id%>">
-                                                <img src="/uploads/<%= post.images[0] %>" alt="Project Image - <%= post.title %>" />
-                                            </a>
+                            <% } else { %>
+                                <% posts.forEach(function(post){ %>
+                                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 col-12 project">
+                                        <div class="main-div">
+                                            <div class="main-data">
+                                                <div class="img-data">
+                                                    <a class="clr-black" href="/posts/<%=post._id%>">
+                                                        <img src="/uploads/<%= post.images[0] %>"
+                                                            alt="Project Image - <%= post.title %>" />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="listing-data">
+                                                <div class="heading-d">
+                                                    <h3 class="text-capitalize">
+                                                        <a class="clr-black head" href="/posts/<%=post._id%>">
+                                                            <%=post.title%>
+                                                        </a>
+                                                    </h3>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="listing-data">
-                                        <div class="heading-d">
-                                            <h3 class="text-capitalize">
-                                                <a class="clr-black head" href="/posts/<%=post._id%>">
-                                                    <%=post.title%>
-                                                </a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <% }) %>
-                            <% } %>
+                                    <% }) %>
+                                        <% } %>
                     </div>
                 </div>
 
@@ -168,7 +173,7 @@
         function performSearch() {
             const query = document.getElementById('search-input').value.trim();
             const category = document.getElementById('search-option').value;
-    
+
             // Redirect to search URL with query and category parameters
             window.location.href = `/projects/search?query=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}`;
         }

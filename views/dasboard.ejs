@@ -1,116 +1,87 @@
 <!DOCTYPE html>
-<head lang="en">
+<html lang="en">
+
+<head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maison Infratech - Admin Dashboard</title>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KS9SLJPS9N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-
         gtag('config', 'G-KS9SLJPS9N');
     </script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script>
-        function validateForm() {
-            var recaptchaResponse = grecaptcha.getResponse();
-            if (recaptchaResponse.length === 0) {
-                alert("Please complete the reCAPTCHA.");
-                return false;
-            }
-            return true;
-        }
-    </script>
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <link rel="icon" sizes="32x32" href="./images/favicon.png" type="image/png">
-    <link rel="icon" sizes="48x48" href="./images/favicon.png" type="image/png">
-    <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>Maison Infratech - Real Estate Admin Dashboard</title>
-    <meta name="description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon.">
-    <meta name="keywords" content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
-    <link rel="canonical" href="https://maisoninfratech.in/dasboard" />
-    <meta property="og:title" content="Maison Infratech - Real Estate Admin Dashboard" />
-    <meta property="og:description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
-    <meta property="og:url" content="https://maisoninfratech.in/dasboard" />
-    <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
-    <meta name="robots" content="noindex, nofollow" />
-    <link rel="alternate" hreflang="en" href="https://maisoninfratech.in/dasboard" />
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "RealEstateAgent",
-          "name": "Maison Infratech",
-          "url": "https://maisoninfratech.in/dasboard",
-          "logo": "https://maisoninfratech.in/images/maison-new-logo1.jpg",
-          "sameAs": [
-            "https://www.facebook.com/MaisonInfratechOfficial",
-            "https://www.instagram.com/maisoninfratechofficial/",
-            "https://in.linkedin.com/company/maison-infratech-pvt-ltd"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-9999156255",
-            "contactType": "Customer Service"
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Unit No. 610-617, Tower A Spaze 1 Tech Park Sohna Road Sector 49",
-            "addressLocality": "Gurgaon",
-            "addressRegion": "HR",
-            "postalCode": "122018",
-            "addressCountry": "IN"
-          }
-        }
-        </script>
-    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="/css/property.css">
-    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="icon" sizes="32x32" href="/images/favicon.png" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/admin.css" rel="stylesheet" />
+</head>
 
-    <link rel="stylesheet" href="/css/footer.css">
-    <link rel="stylesheet" href="/css/intlTelInput.css">
-    <link rel="stylesheet" href="/css/intlTelInput.min.css">
-    <script src="https://kit.fontawesome.com/9c5eb2a5cc.js" crossorigin="anonymous"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous" />
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
-        crossorigin="anonymous"></script>
-    <!-- <script src="js/loadMoreProjects.js"></script> -->
-    </head>    
+<body>
 
-<%- include("partials/navbar"); -%>
-<div class="container">
-    <h1 style="text-align: center;">Admin Dashboard</h1>
-    <button type="button" class="btn btn-success" style="margin: 5px;">
-        <a href="/compose" style="text-decoration: none; color: white;">Add New Project</a>
-    </button>
-    <button type="button" class="btn btn-primary" style="margin: 5px;">
-        <a href="/edit-projects" style="text-decoration: none; color: white;">Edit Projects</a>
-    </button>
-    <button type="button" class="btn btn-danger" style="margin: 5px;">
-        <a href="/delete-projects" style="text-decoration: none; color: white;">Delete a Project</a>
-    </button>
-    <button type="button" class="btn btn-primary" style="margin: 5px;">
-        <a href="/mails" style="text-decoration: none; color: white;">Check Mails</a>
-    </button>
-    <button type="button" class="btn btn-info" style="margin: 5px;">
-        <a href="/upload-about-images" style="text-decoration: none; color: white;">Upload About Images</a>
-    </button>
-    <!-- New button for adding testimonials -->
-    <button type="button" class="btn btn-warning" style="margin: 5px;">
-        <a href="/testimonials" style="text-decoration: none; color: white;">Add Testimonials</a>
-    </button>
-    <button type="button" class="btn btn-primary" style="margin: 5px;">
-        <a href="/blog-list" style="text-decoration: none; color: white;">Blogs Management</a>
-    </button>
-</div>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <!-- Sidebar -->
+        <%- include("partials/admin-sidebar", {page: 'dashboard' }); -%>
 
-<form class="container" action="/logout" method="post" style="margin-top: 2rem;">
-    <button class="btn btn-danger" type="submit" name="logout">Logout</button>
-    <p>Please close this window after log out for Security Reasons</p>
-</form>
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="top-bar">
+                    <h2>Dashboard Overview</h2>
+                    <div class="user-info">
+                        <span>Welcome, Admin</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-cards">
+                    <a href="/compose" class="card action-add">
+                        <div class="card-icon"><i class="fas fa-plus-circle"></i></div>
+                        <h3>Add New Project</h3>
+                        <p>Create a new property listing</p>
+                    </a>
+
+                    <a href="/edit-projects" class="card action-edit">
+                        <div class="card-icon"><i class="fas fa-edit"></i></div>
+                        <h3>Edit Projects</h3>
+                        <p>Update existing project details</p>
+                    </a>
+
+                    <a href="/delete-projects" class="card action-delete">
+                        <div class="card-icon"><i class="fas fa-trash-alt"></i></div>
+                        <h3>Delete Project</h3>
+                        <p>Remove a project permanently</p>
+                    </a>
+
+                    <a href="/mails" class="card action-mail">
+                        <div class="card-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h3>Check Mails</h3>
+                        <p>View enquiries and messages</p>
+                    </a>
+
+                    <a href="/upload-about-images" class="card action-images">
+                        <div class="card-icon"><i class="fas fa-images"></i></div>
+                        <h3>About Images</h3>
+                        <p>Manage images for About Us page</p>
+                    </a>
+
+                    <a href="/testimonials" class="card action-testimonials">
+                        <div class="card-icon"><i class="fas fa-quote-right"></i></div>
+                        <h3>Testimonials</h3>
+                        <p>Manage client reviews</p>
+                    </a>
+
+                    <a href="/blog-list" class="card action-blogs">
+                        <div class="card-icon"><i class="fas fa-blog"></i></div>
+                        <h3>Blogs Management</h3>
+                        <p>Create and edit blog posts</p>
+                    </a>
+                </div>
+            </main>
+    </div>
+
+</body>
+
+</html>

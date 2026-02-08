@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
     <!-- Google tag (gtag.js) -->
@@ -29,13 +30,16 @@
     <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <title>Maison Infratech - Real Estate Admin Dashboard</title>
-    <meta name="description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon.">
-    <meta name="keywords" content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
+    <meta name="description"
+        content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon.">
+    <meta name="keywords"
+        content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
     <link rel="canonical" href="https://maisoninfratech.in/mails" />
     <meta property="og:title" content="Maison Infratech - Real Estate Admin Dashboard" />
-    <meta property="og:description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
+    <meta property="og:description"
+        content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
     <meta property="og:url" content="https://maisoninfratech.in/mails" />
     <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
     <meta name="robots" content="noindex, nofollow" />
@@ -81,90 +85,105 @@
         integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
         crossorigin="anonymous"></script>
     <!-- <script src="js/loadMoreProjects.js"></script> -->
-    
+
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-    integrity="sha512-G8tREmoVv7S9S71e+SNvZoRgu+Al0YzHO9P+akfHjp2PQaVI5hbvAe6J84oQx+VwRi+1v8XJ+rTj+6MX+yP3Sg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
+        integrity="sha512-G8tREmoVv7S9S71e+SNvZoRgu+Al0YzHO9P+akfHjp2PQaVI5hbvAe6J84oQx+VwRi+1v8XJ+rTj+6MX+yP3Sg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="/css/admin.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<%- include("partials/navbar"); -%>
-    
-    <div class="container">
-        <h1 style="text-align: center;">Form Submissions</h1>
 
-        <ul class="list-group">
-            <% mails.forEach(function(mail) { %>
-                <li class="list-group-item d-flex justify-content-between align-items-center" style="font-size: 20px;">
-                    <div>
-                        <strong>Name:</strong>
-                        <%= mail.name %><br>
-                            <strong>Email:</strong>
-                            <%= mail.email %><br>
-                                <strong>Date:</strong>
-                                <%= mail.timestamp.toDateString() %><br>
-                                    <strong>Time:</strong>
-                                    <%= mail.timestamp.toLocaleTimeString() %>
-                    </div>
-                    <div>
-                        <a href="/mails/<%= mail._id %>" class="btn btn-primary mr2">Check</a>
-                        <button type="button" class="btn btn-danger" data-toggle="modal"
-                            data-target="#deleteModal<%= mail._id %>">Delete</button>
-                    </div>
+<body>
+    <div class="admin-container">
+        <%- include("partials/admin-sidebar", {page: 'mails' }); -%>
+            <main class="main-content">
+                <div class="container">
+                    <h1 style="text-align: center;">Form Submissions</h1>
 
-                    <!-- Delete Modal -->
-                    <div class="modal fade" id="deleteModal<%= mail._id %>" tabindex="-1" role="dialog"
-                        aria-labelledby="deleteModalLabel" aria-hidden="true">
-                        <div class="modal-dialog" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="deleteModalLabel">Confirm Deletion</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
+                    <ul class="list-group">
+                        <% mails.forEach(function(mail) { %>
+                            <li class="list-group-item d-flex justify-content-between align-items-center"
+                                style="font-size: 20px;">
+                                <div>
+                                    <strong>Name:</strong>
+                                    <%= mail.name %><br>
+                                        <strong>Email:</strong>
+                                        <%= mail.email %><br>
+                                            <strong>Date:</strong>
+                                            <%= mail.timestamp.toDateString() %><br>
+                                                <strong>Time:</strong>
+                                                <%= mail.timestamp.toLocaleTimeString() %>
                                 </div>
-                                <div class="modal-body">
-                                    <form action="/remove/<%= mail._id %>" method="POST">
-                                        <div class="form-group">
-                                            <label for="email">Email:</label>
-                                            <input type="email" class="form-control" id="email<%= mail._id %>"
-                                                name="email" required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="password">Password:</label>
-                                            <div class="input-group">
-                                                <input type="password" class="form-control" id="password<%= mail._id %>"
-                                                    name="password" required>
-                                                <div class="input-group-append">
-                                                    <button class="btn btn-outline-secondary toggle-password"
-                                                        type="button" data-target="#password<%= mail._id %>">
-                                                        <i class="fa fa-eye" aria-hidden="true"></i>
-                                                    </button>
-                                                </div>
+                                <div>
+                                    <a href="/mails/<%= mail._id %>" class="btn btn-primary mr2">Check</a>
+                                    <button type="button" class="btn btn-danger" data-toggle="modal"
+                                        data-target="#deleteModal<%= mail._id %>">Delete</button>
+                                </div>
+
+                                <!-- Delete Modal -->
+                                <div class="modal fade" id="deleteModal<%= mail._id %>" tabindex="-1" role="dialog"
+                                    aria-labelledby="deleteModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="deleteModalLabel">Confirm Deletion</h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form action="/remove/<%= mail._id %>" method="POST">
+                                                    <div class="form-group">
+                                                        <label for="email">Email:</label>
+                                                        <input type="email" class="form-control"
+                                                            id="email<%= mail._id %>" name="email" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="password">Password:</label>
+                                                        <div class="input-group">
+                                                            <input type="password" class="form-control"
+                                                                id="password<%= mail._id %>" name="password" required>
+                                                            <div class="input-group-append">
+                                                                <button
+                                                                    class="btn btn-outline-secondary toggle-password"
+                                                                    type="button"
+                                                                    data-target="#password<%= mail._id %>">
+                                                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-danger">Confirm
+                                                        Deletion</button>
+                                                </form>
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn btn-danger">Confirm Deletion</button>
-                                    </form>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-                <% }); %>
-        </ul>
+                            </li>
+                            <% }); %>
+                    </ul>
 
+                </div>
+                <script>
+                    document.querySelectorAll('.toggle-password').forEach(function (button) {
+                        button.addEventListener('click', function () {
+                            const targetId = this.getAttribute('data-target');
+                            const passwordInput = document.querySelector(targetId);
+                            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                            passwordInput.setAttribute('type', type);
+                            this.querySelector('i').classList.toggle('fa-eye-slash');
+                        });
+                    });
+                </script>
+            </main>
     </div>
-    <script>
-        document.querySelectorAll('.toggle-password').forEach(function (button) {
-            button.addEventListener('click', function () {
-                const targetId = this.getAttribute('data-target');
-                const passwordInput = document.querySelector(targetId);
-                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-                passwordInput.setAttribute('type', type);
-                this.querySelector('i').classList.toggle('fa-eye-slash');
-            });
-        });
-    </script>
+</body>
+
+</html>

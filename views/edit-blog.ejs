@@ -1,93 +1,13 @@
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KS9SLJPS9N"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-KS9SLJPS9N');
-    </script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script>
-        function validateForm() {
-            var recaptchaResponse = grecaptcha.getResponse();
-            if (recaptchaResponse.length === 0) {
-                alert("Please complete the reCAPTCHA.");
-                return false;
-            }
-            return true;
-        }
-    </script>
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <link rel="icon" sizes="32x32" href="./images/favicon.png" type="image/png">
-    <link rel="icon" sizes="48x48" href="./images/favicon.png" type="image/png">
-    <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
-
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
     <title>Maison Infratech - Edit Blogs</title>
-    <meta name="description" content="Maison Infratech Admin Dashboard: Edit and manage blog posts related to real estate in Gurgaon, including insights on residential and commercial properties.">
-    <meta name="keywords" content="admin dashboard, blog management, real estate blog, Maison Infratech, Gurgaon real estate, edit blogs, content management">
-    <link rel="canonical" href="https://maisoninfratech.in/" />
-    <meta property="og:title" content="Maison Infratech - Real Estate Admin Dashboard" />
-    <meta property="og:description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
-    <meta property="og:url" content="https://maisoninfratech.in/" />
-    <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
-    <meta name="robots" content="noindex, nofollow" />
-    <link rel="alternate" hreflang="en" href="https://maisoninfratech.in/" />
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "RealEstateAgent",
-          "name": "Maison Infratech",
-          "url": "https://maisoninfratech.in/",
-          "logo": "https://maisoninfratech.in/images/maison-new-logo1.jpg",
-          "sameAs": [
-            "https://www.facebook.com/MaisonInfratechOfficial",
-            "https://www.instagram.com/maisoninfratechofficial/",
-            "https://in.linkedin.com/company/maison-infratech-pvt-ltd"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-9999156255",
-            "contactType": "Customer Service"
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Unit No. 610-617, Tower A Spaze 1 Tech Park Sohna Road Sector 49",
-            "addressLocality": "Gurgaon",
-            "addressRegion": "HR",
-            "postalCode": "122018",
-            "addressCountry": "IN"
-          }
-        }
-        </script>
-    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="/css/property.css">
-    <link rel="stylesheet" href="/css/index.css" />
-
-    <link rel="stylesheet" href="/css/footer.css">
-    <link rel="stylesheet" href="/css/intlTelInput.css">
-    <link rel="stylesheet" href="/css/intlTelInput.min.css">
-    <script src="https://kit.fontawesome.com/9c5eb2a5cc.js" crossorigin="anonymous"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous" />
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
-        crossorigin="anonymous"></script>
-    <!-- <script src="js/loadMoreProjects.js"></script> -->
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-KyZXEAg3QhqLMpG8r+Knujsl5+zvK+2x4fF1wkG4ZbLegM5R/2DkP5SkkFV/DOOH"
-        crossorigin="anonymous">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/admin.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* Custom CSS for increasing label font size */
         label {
             font-size: 1rem;
             font-weight: bold;
@@ -98,41 +18,46 @@
             margin-bottom: 20px;
         }
     </style>
- </head>    
+</head>
 
- <%- include("partials/navbar"); -%>
-
-    <div class="container">
-        <h1 class="my-4">Edit Blog</h1>
-        <form action="/update-blog/<%= blog._id %>" method="POST" enctype="multipart/form-data">
-            <!-- Title -->
-            <div class="mb-3">
-                <label for="title" class="form-label">Title</label>
-                <input type="text" class="form-control" id="title" name="title" value="<%= blog.title %>" required>
-            </div>
-            <!-- Image Upload -->
-            <div class="mb-3">
-                <label for="image" class="form-label">Image</label>
-                <input type="file" class="form-control" id="image" name="image" accept="image/*">
-            </div>
-            <!-- Content -->
-            <% blog.content.forEach((content, index) => { %>
-                <div class="mb-3">
-                    <label for="heading<%= index + 1 %>" class="form-label">Heading <%= index + 1 %></label>
-                    <input type="text" class="form-control" id="heading<%= index + 1 %>" name="headings[]" value="<%= blog.headings[index] %>" required>
+<body>
+    <div class="admin-container">
+        <%- include("partials/admin-sidebar", {page: 'blogs' }); -%>
+            <main class="main-content">
+                <div class="container">
+                    <h1 class="my-4">Edit Blog</h1>
+                    <form action="/update-blog/<%= blog._id %>" method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="title" name="title" value="<%= blog.title %>"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        </div>
+                        <% blog.content.forEach((content, index)=> { %>
+                            <div class="mb-3">
+                                <label for="heading<%= index + 1 %>" class="form-label">Heading <%= index + 1 %></label>
+                                <input type="text" class="form-control" id="heading<%= index + 1 %>" name="headings[]"
+                                    value="<%= blog.headings[index] %>" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="content<%= index + 1 %>" class="form-label">Content Paragraph <%= index + 1
+                                        %></label>
+                                <textarea class="form-control" id="content<%= index + 1 %>" name="content[]" rows="6"
+                                    required><%= content %></textarea>
+                            </div>
+                            <% }) %>
+                                <div class="mb-6">
+                                    <label for="youtube" class="form-label">YouTube Video Link</label>
+                                    <input type="text" class="form-control" id="youtube" name="youtube"
+                                        value="<%= blog.youtube %>" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary submit-btn">Update</button>
+                    </form>
                 </div>
-                <div class="mb-3">
-                    <label for="content<%= index + 1 %>" class="form-label">Content Paragraph <%= index + 1 %></label>
-                    <textarea class="form-control" id="content<%= index + 1 %>" name="content[]" rows="6" required><%= content %></textarea>
-                </div>
-            <% }) %>
-            <!-- YouTube Video Link -->
-            <div class="mb-6">
-                <label for="youtube" class="form-label">YouTube Video Link</label>
-                <input type="text" class="form-control" id="youtube" name="youtube" value="<%= blog.youtube %>" required>
-            </div>
-            <button type="submit" class="btn btn-primary submit-btn">Update</button>
-        </form>
+            </main>
     </div>
 </body>
 

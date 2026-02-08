@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
     <!-- Google tag (gtag.js) -->
@@ -29,15 +30,18 @@
     <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <title>Maison Infratech - Real Estate Admin Dashboard</title>
-    <meta name="description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon.">
-    <meta name="keywords" content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
+    <meta name="description"
+        content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon.">
+    <meta name="keywords"
+        content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
     <link rel="canonical" href="https://maisoninfratech.in/login" />
     <meta property="og:title" content="Maison Infratech - Real Estate Admin Dashboard" />
-    <meta property="og:description" content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
+    <meta property="og:description"
+        content="Maison Infratech's Admin Dashboard: Manage and oversee real estate operations, including residential and commercial property listings in Gurgaon." />
     <meta property="og:url" content="https://maisoninfratech.in/login" />
-    <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
+    <meta property="og:image" content="https://maisoninfratech.in/images/logo.png" />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="alternate" hreflang="en" href="https://maisoninfratech.in/login" />
     <script type="application/ld+json">
@@ -46,7 +50,7 @@
           "@type": "RealEstateAgent",
           "name": "Maison Infratech",
           "url": "https://maisoninfratech.in/login",
-          "logo": "https://maisoninfratech.in/images/maison-new-logo1.jpg",
+          "logo": "https://maisoninfratech.in/images/logo.png",
           "sameAs": [
             "https://www.facebook.com/MaisonInfratechOfficial",
             "https://www.instagram.com/maisoninfratechofficial/",
@@ -81,43 +85,46 @@
         integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
         crossorigin="anonymous"></script>
     <!-- <script src="js/loadMoreProjects.js"></script> -->
-    
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-integrity="sha512-G8tREmoVv7S9S71e+SNvZoRgu+Al0YzHO9P+akfHjp2PQaVI5hbvAe6J84oQx+VwRi+1v8XJ+rTj+6MX+yP3Sg=="
-crossorigin="anonymous" referrerpolicy="no-referrer" />
-</head> 
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-G8tREmoVv7S9S71e+SNvZoRgu+Al0YzHO9P+akfHjp2PQaVI5hbvAe6J84oQx+VwRi+1v8XJ+rTj+6MX+yP3Sg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
 <%- include("partials/navbar"); -%>
-<div>
-    <h1 style="text-align: center;">Admin Login</h1>
-    <form class="container" style="max-width: 25rem; justify-content: center; align-items: center;" action="/login" method="post">
-        <div class="form-group" style="padding: 1rem;">
-            <label>Username</label>
-            <input class="form-control" type="text" name="username" placeholder="Username" required />
-            <label>Password</label>
-            <div class="input-group">
-                <input class="form-control" type="password" name="password" id="password" placeholder="Password" required style="border-radius: 0; margin-right: -2px;" />
-                <div class="input-group-append" >
-                    <button class="btn btn-outline-secondary toggle-password" type="button" style="border-top-right-radius: 4px; border-bottom-right-radius: 4px; height: 54px; position:static;">
-                        <i class="fa fa-eye" aria-hidden="true"></i>
-                    </button>
+    <div>
+        <h1 style="text-align: center;">Admin Login</h1>
+        <form class="container" style="max-width: 25rem; justify-content: center; align-items: center;" action="/login"
+            method="post">
+            <div class="form-group" style="padding: 1rem;">
+                <label>Username</label>
+                <input class="form-control" type="text" name="username" placeholder="Username" required />
+                <label>Password</label>
+                <div class="input-group">
+                    <input class="form-control" type="password" name="password" id="password" placeholder="Password"
+                        required style="border-radius: 0; margin-right: -2px;" />
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary toggle-password" type="button"
+                            style="border-top-right-radius: 4px; border-bottom-right-radius: 4px; height: 54px; position:static;">
+                            <i class="fa fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-        <button style="margin-left: 1rem; " class="btn btn-primary" type="submit" name="button">Login</button>
-    </form>
-</div>
+            <button style="margin-left: 1rem; " class="btn btn-primary" type="submit" name="button">Login</button>
+        </form>
+    </div>
 
-<script>
-    document.querySelector('.toggle-password').addEventListener('click', function () {
-        const passwordInput = document.querySelector('#password');
-        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-        passwordInput.setAttribute('type', type);
-        this.querySelector('i').classList.toggle('fa-eye-slash');
-    });
-</script>
+    <script>
+        document.querySelector('.toggle-password').addEventListener('click', function () {
+            const passwordInput = document.querySelector('#password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+    </script>
 
 
-<!-- <div>
+    <!-- <div>
     <h1 style="text-align: center;">Admin Sign-Up</h1>
     <form class="container" style="max-width: 25rem; justify-content: center; align-items: center;" action="/signup" method="post">
         <div class="form-group" style="padding: 1rem;">

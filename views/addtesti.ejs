@@ -1,7 +1,5 @@
-
-
-
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
     <!-- Google tag (gtag.js) -->
@@ -32,13 +30,16 @@
     <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <title>Real Estate Blogs in Gurgaon - Maison Infratech</title>
-    <meta name="description" content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech">
-    <meta name="keywords" content="Gurgaon real estate blogs, property investment advice, real estate trends Gurgaon, Gurgaon property market, real estate news Gurgaon, Maison Infratech blogs" />
+    <meta name="description"
+        content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech">
+    <meta name="keywords"
+        content="Gurgaon real estate blogs, property investment advice, real estate trends Gurgaon, Gurgaon property market, real estate news Gurgaon, Maison Infratech blogs" />
     <link rel="canonical" href="https://maisoninfratech.in/blogs" />
     <meta property="og:title" content="Real Estate Blogs in Gurgaon - Maison Infratech" />
-    <meta property="og:description" content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech" />
+    <meta property="og:description"
+        content="Read the latest blogs on real estate trends and property investment in Gurgaon. Get expert advice and updates from Maison Infratech" />
     <meta property="og:url" content="https://maisoninfratech.in/blogs" />
     <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
     <meta name="robots" content="noindex, nofollow" />
@@ -74,12 +75,13 @@
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
         crossorigin="anonymous"></script>
-        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
     <!-- <script src="js/loadMoreProjects.js"></script> -->
     <link rel="stylesheet" href="/css/projects.css">
     <link rel="stylesheet" href="/css/index.css" />
 
-    
+
 
     <style>
         /* Custom CSS for increasing label font size */
@@ -93,48 +95,56 @@
             margin-bottom: 20px;
         }
     </style>
+    <link href="/css/admin.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<%- include("partials/navbar"); -%>
+
+<body>
+    <div class="admin-container">
+        <%- include("partials/admin-sidebar", {page: 'testimonials' }); -%>
+            <main class="main-content">
+                <div class="container">
+                    <h1 class="mt-5 mb-4 text-center">Add New Testimonial</h1>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <form action="/add-testimonial" method="POST" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="designation" class="form-label">Designation</label>
+                                    <input type="text" class="form-control" id="designation" name="designation"
+                                        required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="image" class="form-label">Image</label>
+                                    <input type="file" class="form-control" id="image" name="image" required
+                                        accept="image/*">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="company" class="form-label">Company</label>
+                                    <input type="text" class="form-control" id="company" name="company" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" name="message" rows="3"
+                                        required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="state" class="form-label">State</label>
+                                    <select class="form-select" id="state" name="state">
+                                        <option value="true">Listed</option>
+                                        <option value="false">Delisted</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
 
 
-
-<div class="container">
-    <h1 class="mt-5 mb-4 text-center">Add New Testimonial</h1>
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <form action="/add-testimonial" method="POST" enctype="multipart/form-data">
-                <div class="mb-3">
-                    <label for="name" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="name" name="name" required>
-                </div>
-                <div class="mb-3">
-                    <label for="designation" class="form-label">Designation</label>
-                    <input type="text" class="form-control" id="designation" name="designation" required>
-                </div>
-                <div class="mb-3">
-                    <label for="image" class="form-label">Image</label>
-                    <input type="file" class="form-control" id="image" name="image" required accept="image/*">
-                </div>
-                <div class="mb-3">
-                    <label for="company" class="form-label">Company</label>
-                    <input type="text" class="form-control" id="company" name="company" required>
-                </div>
-                <div class="mb-3">
-                    <label for="message" class="form-label">Message</label>
-                    <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
-                </div>
-                <div class="mb-3">
-                    <label for="state" class="form-label">State</label>
-                    <select class="form-select" id="state" name="state">
-                        <option value="true">Listed</option>
-                        <option value="false">Delisted</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn btn-primary">Submit</button>
-            </form>
-        </div>
-    </div>
-</div>
-
-
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0s4t3pVxlz9rxx2T0u7E4BwBS/16UZD4ISq9IpFgh" crossorigin="anonymous"></script>
+                <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"
+                    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0s4t3pVxlz9rxx2T0u7E4BwBS/16UZD4ISq9IpFgh"
+                    crossorigin="anonymous"></script>

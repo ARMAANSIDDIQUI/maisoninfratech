@@ -26,10 +26,12 @@ app.use(express.static("public"));
 const sessionSecret = process.env.SESSION_SECRET;
 app.use(
   session({
-    secret: sessionSecret,
+    secret: process.env.SESSION_SECRET || "default_secret_key",
     resave: false,
     saveUninitialized: true,
-    store: new MongoStore({ mongoUrl: process.env.MONGO_URI, }),
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGO_URI || "mongodb://127.0.0.1:27017/maison",
+    }),
   })
 );
 
@@ -66,7 +68,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
-mongoose.connect(process.env.MONGO_URI, {
+mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/maison", {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 });
@@ -93,7 +95,7 @@ app.get("/", async function (req, res) {
     const aboutImages = aboutData.map((data) => data.image);
 
     // Render the index template and pass both posts and aboutImages
-    res.render("index", { 
+    res.render("index", {
       posts: posts,
       images: posts.images,
       aboutImages: aboutImages // Add aboutImages to the rendered data
@@ -109,7 +111,7 @@ app.get("/", async function (req, res) {
 
 // API endpoint for all projects
 app.get("/projects", function (req, res) {
-  Post.find({state: true})
+  Post.find({ state: true })
     .sort({ signature: -1 }) // Sort by signature value in descending order
     .then((posts) => {
       res.render("projects", {
@@ -141,7 +143,7 @@ app.get("/projects/commercial", function (req, res) {
 
 // API endpoint for residential projects
 app.get("/projects/residential", function (req, res) {
-  Post.find({ type: "Residential", state:true, })
+  Post.find({ type: "Residential", state: true, })
     .sort({ signature: -1 }) // Sort by signature value in descending order
     .then((posts) => {
       res.render("projects", {
@@ -174,11 +176,11 @@ app.get("/about", function (req, res) {
 
 
 
-app.get("/upload-about-images", function(req, res) {
+app.get("/upload-about-images", function (req, res) {
   // Fetch all uploaded images from the About model
   About.find({}).exec()
     .then(images => {
-      res.render("upload-about-images", { images: images });
+      res.render("upload-about-images", { images: images, page: 'about-images' });
     })
     .catch(err => {
       console.error(err);
@@ -217,7 +219,7 @@ app.post("/upload-about-image", upload.single("image"), function (req, res) {
 
 
 
-app.post("/delete-about-image/:imageId", function(req, res) {
+app.post("/delete-about-image/:imageId", function (req, res) {
   const imageId = req.params.imageId;
   // Delete the image from the About model
   About.findByIdAndRemove(imageId)
@@ -259,7 +261,7 @@ app.get("/compose", requireAuth, function (req, res) {
   res.header("Cache-Control", "no-cache, no-store, must-revalidate");
   res.header("Pragma", "no-cache");
   res.header("Expires", "0");
-  res.render("compose");
+  res.render("compose", { page: 'compose' });
 });
 
 // app.post("/login", function (req, res) {
@@ -287,7 +289,7 @@ app.post("/login", function (req, res) {
       if (foundUser && foundUser.password === password) {
         // Set the user as authenticated
         req.session.isAuthenticated = true;
-        res.render("dasboard");
+        res.render("dasboard", { page: 'dashboard' });
       } else {
         res.render("login", { error: "Incorrect email or password" });
       }
@@ -438,15 +440,15 @@ app.get("/posts/:postId", async function (req, res) {
   try {
     const requestedPostId = req.params.postId;
     const post = await Post.findOne({ _id: requestedPostId });
-    
+
     if (post) {
       // Fetch three random projects of the same type
       const similarProjects = await Post.aggregate([
-        { $match: { type: post.type, _id: { $ne: post._id }, state:true } },
+        { $match: { type: post.type, _id: { $ne: post._id }, state: true } },
         { $sample: { size: 3 } }
       ]);
 
-      const recentProjects = await Post.find({state:true}).sort({ createdAt: -1 }).limit(3);
+      const recentProjects = await Post.find({ state: true }).sort({ createdAt: -1 }).limit(3);
 
       res.render("post", {
         title: post.title,
@@ -461,7 +463,7 @@ app.get("/posts/:postId", async function (req, res) {
         maplongi: post.mapH,
         type: post.type,
         features: post.features,
-        metatitle:post.metatitle,
+        metatitle: post.metatitle,
         metades: post.metades,
         similarProjects: similarProjects, // Pass the similar projects array to the template
         recentProjects: recentProjects // Pass the recent projects array to the template
@@ -485,6 +487,7 @@ app.get("/edit-projects", requireAuth, function (req, res) {
     .then((posts) => {
       res.render("edit-projects", {
         posts: posts,
+        page: 'edit-projects'
       });
     })
     .catch((err) => {
@@ -499,27 +502,27 @@ app.post("/makeTop/:postId", (req, res) => {
   const postId = req.params.postId;
   // Find the post by ID and update its signature value
   Post.findByIdAndUpdate(postId, { $inc: { signature: 1 } })
-      .then(() => {
-          res.status(200).send("Post signature incremented successfully");
-      })
-      .catch((err) => {
-          console.error(err);
-          res.status(500).send("Internal Server Error");
-      });
+    .then(() => {
+      res.status(200).send("Post signature incremented successfully");
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send("Internal Server Error");
+    });
 });
 
 app.post('/listProject/:postId', async (req, res) => {
   const postId = req.params.postId;
   try {
-      // Find the project by ID and update its state to true (listed)
-      const project = await Post.findByIdAndUpdate(postId, { state: true });
-      if (!project) {
-          return res.status(404).send('Project not found');
-      }
-      res.send('Project listed successfully');
+    // Find the project by ID and update its state to true (listed)
+    const project = await Post.findByIdAndUpdate(postId, { state: true });
+    if (!project) {
+      return res.status(404).send('Project not found');
+    }
+    res.send('Project listed successfully');
   } catch (error) {
-      console.error('Error listing project:', error);
-      res.status(500).send('Internal Server Error');
+    console.error('Error listing project:', error);
+    res.status(500).send('Internal Server Error');
   }
 });
 
@@ -529,31 +532,31 @@ app.get('/projects/search', async (req, res) => {
   const category = req.query.category || 'all'; // The selected category (residential, commercial, or all)
 
   try {
-      let searchCriteria = {};
+    let searchCriteria = {};
 
-      // Apply category filter if not 'all'
-      if (category !== 'all') {
-          searchCriteria.type = category;
-      }
+    // Apply category filter if not 'all'
+    if (category !== 'all') {
+      searchCriteria.type = category;
+    }
 
-      // Apply search query filter if provided
-      if (query) {
-          searchCriteria.$or = [
-              { title: { $regex: query, $options: 'i' } }, // Case-insensitive search in title
-              { content: { $regex: query, $options: 'i' } } // Case-insensitive search in content
-          ];
-      }
+    // Apply search query filter if provided
+    if (query) {
+      searchCriteria.$or = [
+        { title: { $regex: query, $options: 'i' } }, // Case-insensitive search in title
+        { content: { $regex: query, $options: 'i' } } // Case-insensitive search in content
+      ];
+    }
 
-      const posts = await Post.find(searchCriteria);
-      
-      // Determine if there are no results
-      const noResults = posts.length === 0;
+    const posts = await Post.find(searchCriteria);
 
-     // Pass a flag to the view if no results are found
-     res.render('projects', { posts, noResults });
+    // Determine if there are no results
+    const noResults = posts.length === 0;
+
+    // Pass a flag to the view if no results are found
+    res.render('projects', { posts, noResults });
   } catch (error) {
-      console.error('Error fetching search results:', error);
-      res.status(500).send('Internal Server Error');
+    console.error('Error fetching search results:', error);
+    res.status(500).send('Internal Server Error');
   }
 });
 
@@ -562,15 +565,15 @@ app.get('/projects/search', async (req, res) => {
 app.post('/delistProject/:postId', async (req, res) => {
   const postId = req.params.postId;
   try {
-      // Find the project by ID and update its state to false (delisted)
-      const project = await Post.findByIdAndUpdate(postId, { state: false });
-      if (!project) {
-          return res.status(404).send('Project not found');
-      }
-      res.send('Project delisted successfully');
+    // Find the project by ID and update its state to false (delisted)
+    const project = await Post.findByIdAndUpdate(postId, { state: false });
+    if (!project) {
+      return res.status(404).send('Project not found');
+    }
+    res.send('Project delisted successfully');
   } catch (error) {
-      console.error('Error delisting project:', error);
-      res.status(500).send('Internal Server Error');
+    console.error('Error delisting project:', error);
+    res.status(500).send('Internal Server Error');
   }
 });
 
@@ -635,7 +638,7 @@ app.post(
 );
 
 app.get("/dasboard", requireAuth, function (req, res) {
-  res.render("dasboard");
+  res.render("dasboard", { page: 'dashboard' });
 });
 
 app.get("/delete-projects", requireAuth, function (req, res) {
@@ -644,6 +647,7 @@ app.get("/delete-projects", requireAuth, function (req, res) {
     .then((posts) => {
       res.render("delete-projects", {
         posts: posts,
+        page: 'delete-projects'
       });
     })
     .catch((err) => {
@@ -713,7 +717,7 @@ app.post("/delete/:projectId", requireAuth, function (req, res) {
 //     Number:contactnumber,
 //     message,
 //   });
-  
+
 
 //   // Save the form submission to the database
 //   formSubmission
@@ -737,7 +741,7 @@ app.post("/processform", function (req, res) {
   const formSubmission = new Form({
     name,
     email,
-    Number:contactnumber,
+    Number: contactnumber,
     message,
   });
 
@@ -775,7 +779,8 @@ app.get("/mails", requireAuth, function (req, res) {
     .sort({ timestamp: -1 })
     .then((mails) => {
       res.render("mails", {
-        mails:mails,
+        mails: mails,
+        page: 'mails'
       });
     })
     .catch((err) => {
@@ -786,23 +791,23 @@ app.get("/mails", requireAuth, function (req, res) {
 
 
 // Define a route to display full form submission details
-app.get("/mails/:id", requireAuth, function(req, res) {
+app.get("/mails/:id", requireAuth, function (req, res) {
   const formId = req.params.id;
   Form.findById(formId)
-      .then((form) => {
-          if (!form) {
-              return res
-              .status(400)
-              .render("error", {
-                message: "Something went Wrong please try again later",
-              });
-          }
-          res.render("mails-details", { form: form });
-      })
-      .catch((err) => {
-          console.error(err);
-          res.status(500).send("Internal Server Error");
-      });
+    .then((form) => {
+      if (!form) {
+        return res
+          .status(400)
+          .render("error", {
+            message: "Something went Wrong please try again later",
+          });
+      }
+      res.render("mails-details", { form: form, page: 'mails' });
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send("Internal Server Error");
+    });
 });
 
 // DELETE route handler for deleting a specific form submission
@@ -846,20 +851,20 @@ app.post("/remove/:mailId", requireAuth, function (req, res) {
 
 app.get('/testimonials', async (req, res) => {
   try {
-      // Fetch all testimonials from the database
-      const testimonials = await Testi.find();
+    // Fetch all testimonials from the database
+    const testimonials = await Testi.find();
 
-      // Render the testimonials page with the fetched testimonials data
-      res.render('testilist', { testimonials });
+    // Render the testimonials page with the fetched testimonials data
+    res.render('testilist', { testimonials, page: 'testimonials' });
   } catch (error) {
-      console.error(error);
-      res.status(500).send('Internal Server Error');
+    console.error(error);
+    res.status(500).send('Internal Server Error');
   }
 });
 
 
-app.get("/addtestimonial", (req, res)=>{
-  res.render("addtesti")
+app.get("/addtestimonial", (req, res) => {
+  res.render("addtesti", { page: 'testimonials' })
 })
 
 
@@ -870,30 +875,30 @@ app.get("/addtestimonial", (req, res)=>{
 
 app.post('/add-testimonial', upload.single('image'), async (req, res) => {
   try {
-      // Check if file was uploaded
-      if (!req.file) {
-          return res.status(500).render("error", { message: "Please uplaod the image" });
-      }
+    // Check if file was uploaded
+    if (!req.file) {
+      return res.status(500).render("error", { message: "Please uplaod the image" });
+    }
 
-      // Extract filename of the uploaded image
-      const imageUrl = req.file.filename; // Assuming the image path is stored in req.file.path
+    // Extract filename of the uploaded image
+    const imageUrl = req.file.filename; // Assuming the image path is stored in req.file.path
 
-      // Extract other fields from the request body
-      const { name, designation, company, message } = req.body;
+    // Extract other fields from the request body
+    const { name, designation, company, message } = req.body;
 
-      // Create a new testimonial with image URL
-      const testimonial = await Testi.create({
-          name,
-          Designation: designation,
-          image: imageUrl,
-          company,
-          message
-      });
+    // Create a new testimonial with image URL
+    const testimonial = await Testi.create({
+      name,
+      Designation: designation,
+      image: imageUrl,
+      company,
+      message
+    });
 
-      res.status(201).redirect("/testimonials")
+    res.status(201).redirect("/testimonials")
   } catch (error) {
-      console.error(error);
-      res.status(500).json({ success: false, error: 'Server error' });
+    console.error(error);
+    res.status(500).json({ success: false, error: 'Server error' });
   }
 });
 
@@ -903,14 +908,14 @@ app.get('/edit-testimonial/:id', (req, res) => {
 
   // Find the testimonial by ID
   Testi.findById(id)
-      .then((testimonial) => {
-          // Render the edit testimonial form with existing data
-          res.render('edittesti', { testimonial });
-      })
-      .catch((err) => {
-          console.error(err);
-          res.status(500).send('Internal Server Error');
-      });
+    .then((testimonial) => {
+      // Render the edit testimonial form with existing data
+      res.render('edittesti', { testimonial, page: 'testimonials' });
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send('Internal Server Error');
+    });
 });
 
 
@@ -921,13 +926,13 @@ app.post('/edit-testimonial/:id', (req, res) => {
   const { name, designation, company, message, state } = req.body;
 
   Testi.findByIdAndUpdate(id, { name, designation, company, message, state }, { new: true })
-      .then((testimonials) => {
-          res.status(200).redirect("/testimonials");
-      })
-      .catch((err) => {
-          console.error(err);
-          res.status(500).send('Internal Server Error');
-      });
+    .then((testimonials) => {
+      res.status(200).redirect("/testimonials");
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send('Internal Server Error');
+    });
 });
 
 // DELETE endpoint to delete a testimonial
@@ -935,13 +940,13 @@ app.delete('/delete-testimonial/:id', (req, res) => {
   const { id } = req.params;
 
   Testi.findByIdAndDelete(id)
-      .then(() => {
-          res.send('Testimonial deleted successfully');
-      })
-      .catch((err) => {
-          console.error(err);
-          res.status(500).send('Internal Server Error');
-      });
+    .then(() => {
+      res.send('Testimonial deleted successfully');
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send('Internal Server Error');
+    });
 });
 // PUT endpoint to list or delist a testimonial
 // Endpoint for listing a testimonial
@@ -949,13 +954,13 @@ app.put('/list-testimonial/:id', (req, res) => {
   const { id } = req.params;
 
   Testi.findByIdAndUpdate(id, { state: 1 }, { new: true })
-      .then((updatedTestimonial) => {
-          res.json(updatedTestimonial);
-      })
-      .catch((err) => {
-          console.error(err);
-          res.status(500).send('Internal Server Error');
-      });
+    .then((updatedTestimonial) => {
+      res.json(updatedTestimonial);
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send('Internal Server Error');
+    });
 });
 
 // Endpoint for delisting a testimonial
@@ -963,31 +968,31 @@ app.put('/delist-testimonial/:id', (req, res) => {
   const { id } = req.params;
 
   Testi.findByIdAndUpdate(id, { state: 0 }, { new: true })
-      .then((updatedTestimonial) => {
-          res.json(updatedTestimonial);
-      })
-      .catch((err) => {
-          console.error(err);
-          res.status(500).send('Internal Server Error');
-      });
+    .then((updatedTestimonial) => {
+      res.json(updatedTestimonial);
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send('Internal Server Error');
+    });
 });
 
 
 
 app.get("/blog-list", requireAuth, function (req, res) {
-  Blog.find({}).sort({createdAt:-1})
-      .then(blogs => {
-          res.render("blog-list", { blogs: blogs });
-      })
-      .catch(err => {
-          console.error(err);
-          res.status(500).send("Internal Server Error");
-      });
+  Blog.find({}).sort({ createdAt: -1 })
+    .then(blogs => {
+      res.render("blog-list", { blogs: blogs, page: 'blogs' });
+    })
+    .catch(err => {
+      console.error(err);
+      res.status(500).send("Internal Server Error");
+    });
 });
 
 
 app.get("/add-blog", requireAuth, function (req, res) {
-  res.render("add-blog");
+  res.render("add-blog", { page: 'blogs' });
 });
 
 app.post("/compose-blog", upload.single("image"), function (req, res) {
@@ -1032,7 +1037,6 @@ app.get("/blogs", function (req, res) {
     .then((blogs) => {
       res.render("blogs", {
         blogs: blogs,
-        images: blogs.image,
       });
     })
     .catch((err) => {
@@ -1046,7 +1050,7 @@ app.get("/blogs/:blogId", async function (req, res) {
   try {
     const requestedBlogId = req.params.blogId;
     const blog = await Blog.findOne({ _id: requestedBlogId });
-    
+
     if (blog) {
       // Fetch three random blogs of the same type
       const similarBlogs = await Blog.aggregate([
@@ -1059,7 +1063,7 @@ app.get("/blogs/:blogId", async function (req, res) {
       res.render("blog", {
         title: blog.title,
         date: blog.createdAt.toDateString(),
-        headings:blog.headings,
+        headings: blog.headings,
         content: blog.content,
         image: blog.image,
         youtube: blog.youtube,
@@ -1081,7 +1085,7 @@ app.get("/edit-blog/:blogId", requireAuth, function (req, res) {
   Blog.findOne({ _id: blogId })
     .then((blog) => {
       if (blog) {
-        res.render("edit-blog", { blog: blog }); // Updated view name
+        res.render("edit-blog", { blog: blog, page: 'blogs' }); // Updated view name
       } else {
         res.status(404).render("error", { message: "Blog not found" }); // Updated error message
       }
@@ -1132,12 +1136,12 @@ app.post(
 app.post("/delete-blog/:blogId", requireAuth, async (req, res) => {
   try {
     const blogId = req.params.blogId;
-    
+
     // Implement logic to verify user authentication, if required
-    
+
     // Find the blog by ID and delete it
     const deletedBlog = await Blog.findByIdAndDelete(blogId);
-    
+
     if (deletedBlog) {
       res.status(200).redirect("/blog-list");
     }

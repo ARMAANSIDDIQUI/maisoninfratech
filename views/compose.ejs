@@ -1,15 +1,13 @@
 <!DOCTYPE html>
+
 <head lang="en">
     <meta charset="utf-8" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KS9SLJPS9N"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-KS9SLJPS9N');
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maison Infratech - Top Real Estate Advisors in Gurgaon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/compose.css">
+    <link href="/css/admin.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script>
         function validateForm() {
@@ -21,287 +19,183 @@
             return true;
         }
     </script>
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <link rel="icon" sizes="32x32" href="./images/favicon.png" type="image/png">
-    <link rel="icon" sizes="48x48" href="./images/favicon.png" type="image/png">
-    <link rel="icon" sizes="64x64" href="./images/favicon.png" type="image/png">
+</head>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>Maison Infratech - Top Real Estate Advisors in Gurgaon</title>
-    <meta name="description" content="Looking for top real estate advisors in Gurgaon? Maison Infratech offers expert guidance for buying residential & commercial properties with best deals & services.">
-    <meta name="keywords" content="real estate consultancy,real estate advisors, real estate realtor, Gurgaon real estate, property investment, buy luxury property, 3bhk flats, 2bhk flats, 4bhk flats, buy property in Gurgaon, Maison Infratech, Buy flat in gurgaon, gurgaon property prices" />
-    <link rel="canonical" href="https://maisoninfratech.in/" />
-    <meta property="og:title" content="Maison Infratech - Top Real Estate Advisors in Gurgaon" />
-    <meta property="og:description" content="Looking for top real estate advisors in Gurgaon? Maison Infratech offers expert guidance for buying residential & commercial properties with best deals & services." />
-    <meta property="og:url" content="https://maisoninfratech.in/" />
-    <meta property="og:image" content="https://maisoninfratech.in/images/maison-new-logo1.jpg" />
-    <meta name="robots" content="index, follow" />
-    <link rel="alternate" hreflang="en" href="https://maisoninfratech.in/" />
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "RealEstateAgent",
-          "name": "Maison Infratech",
-          "url": "https://maisoninfratech.in/",
-          "logo": "https://maisoninfratech.in/images/maison-new-logo1.jpg",
-          "sameAs": [
-            "https://www.facebook.com/MaisonInfratechOfficial",
-            "https://www.instagram.com/maisoninfratechofficial/",
-            "https://in.linkedin.com/company/maison-infratech-pvt-ltd"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-9999156255",
-            "contactType": "Customer Service"
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Unit No. 610-617, Tower A Spaze 1 Tech Park Sohna Road Sector 49",
-            "addressLocality": "Gurgaon",
-            "addressRegion": "HR",
-            "postalCode": "122018",
-            "addressCountry": "IN"
-          }
-        }
-        </script>
-    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="/css/property.css">
-    <link rel="stylesheet" href="/css/index.css" />
+<body>
+    <div class="admin-container">
+        <%- include("partials/admin-sidebar", {page: 'compose' }); -%>
+            <main class="main-content">
+                <h1 style="align-items: center; text-align: center;">Compose Project</h1>
+                <form class="container" action="/compose" method="post" enctype="multipart/form-data"
+                    style="margin-bottom: 50px;">
+                    <div class="form-group">
+                        <h2 style="align-items: center; text-align: center;">General Details</h2>
+                        <label class="label">Title</label>
+                        <input class="form-control" type="text" name="title" placeholder="Title" required />
 
-    <link rel="stylesheet" href="/css/footer.css">
-    <link rel="stylesheet" href="/css/intlTelInput.css">
-    <link rel="stylesheet" href="/css/intlTelInput.min.css">
-    <script src="https://kit.fontawesome.com/9c5eb2a5cc.js" crossorigin="anonymous"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous" />
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
-        crossorigin="anonymous"></script>
-    <!-- <script src="js/loadMoreProjects.js"></script> -->
-    <link rel="stylesheet" href="/css/compose.css">
+                        <label class="label">Sector</label>
+                        <input class="form-control" type="text" name="author" placeholder="Sector" required />
 
-</head>    
+                        <label class="label">About the Project</label>
+                        <textarea class="form-control" name="content" rows="5" cols="30"
+                            placeholder="Describe your project here...." required></textarea>
+                        <br><br>
 
-<%- include("partials/navbar"); -%>
-    <h1 style="align-items: center; text-align: center;">Compose Project</h1>
-    <form class="container" action="/compose" method="post" enctype="multipart/form-data" style="margin-bottom: 50px;">
-        <div class="form-group">
-            <h2 style="align-items: center; text-align: center;">General Details</h2>
-            <label class="label">Title</label>
-            <input class="form-control" type="text" name="title" placeholder="Title" required />
+                        <h2 style="align-items: center; text-align: center;">Specifications</h2>
+                        <div id="specifications-container">
+                            <div class="specification-input">
+                                <label class="label">Specification 1</label>
+                                <input class="form-control" type="text" name="specifications[]"
+                                    placeholder="Specification 1" />
+                                <button type="button" class="remove-specification btn btn-danger"
+                                    style="margin: 5px;">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" id="add-specification" class="btn btn-success" style="margin: 5px;">Add
+                            Specification</button>
 
-            <label class="label">Sector</label>
-            <input class="form-control" type="text" name="author" placeholder="Sector" required />
+                        <br><br><br>
 
-            <label class="label">About the Project</label>
-            <textarea class="form-control" name="content" rows="5" cols="30"
-                placeholder="Describe your project here...." required></textarea>
-            <br>
-            <br>
+                        <label class="label">Luxury Specifications</label>
+                        <input class="form-control" type="text" name="Lspec" placeholder="Luxery Specifications" />
 
+                        <br><br><br><br>
 
-            <h2 style="align-items: center; text-align: center;">Specifications</h2>
-            <div id="specifications-container">
-                <!-- Initial specification input -->
-                <div class="specification-input">
-                    <label class="label">Specification 1</label>
-                    <input class="form-control" type="text" name="specifications[]" placeholder="Specification 1" />
-                    <button type="button" class="remove-specification btn btn-danger"
-                        style="margin: 5px;">Remove</button>
-                </div>
-            </div>
-            <button type="button" id="add-specification" class="btn btn-success" style="margin: 5px;">Add
-                Specification</button>
+                        <h2 style="align-items: center; text-align: center;">Features</h2>
+                        <div id="feature-container">
+                            <div class="feature-input">
+                                <label class="label">Feature 1</label>
+                                <input class="form-control" type="text" name="features[]" placeholder="Feature 1" />
+                                <button type="button" class="remove-feature btn btn-danger"
+                                    style="margin: 5px;">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" id="add-feature" class="btn btn-success" style="margin: 5px;">Add
+                            Features</button>
 
+                        <br><br><br>
 
-            <!-- Add more specification fields as needed -->
+                        <h2 style="align-items: center; text-align: center;">Youtube Video link</h2>
+                        <label class="label">YouTube video key</label>
+                        <input class="form-control" type="text" name="youtube" placeholder="YouTube Link" />
 
+                        <br><br><br>
 
+                        <h2 style="align-items: center; text-align: center;">Map Data </h2>
+                        <label class="label">Latitude</label>
+                        <input class="form-control" type="text" name="mapV" placeholder="Latitude" />
 
-            <br>
-            <br>
-            <br>
+                        <label class="label">Longitude</label>
+                        <input class="form-control" type="text" name="mapH" placeholder="Longitude" />
 
+                        <br><br><br>
+                        <h2 style="align-items: center; text-align: center;">Type of Project</h2>
+                        <label class="label">Type</label>
+                        <select class="form-control" name="type" required>
+                            <option value="">Select Type</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                        </select>
 
+                        <br><br><br>
+                        <h2 style="align-items: center; text-align: center;">Images of project</h2>
+                        <label class="label">Images</label>
+                        <input type="file" name="image" accept="image/*" multiple />
 
-            <label class="label">Luxury Specifications</label>
-            <input class="form-control" type="text" name="Lspec" placeholder="Luxery Specifications" />
+                        <br><br>
+                        <label class="label" for="metatitle">Meta title</label>
+                        <br>
+                        <input class="form-control" type="text" name="metatitle" placeholder="Type Meta Title">
+                        <br><br>
+                        <label class="label" for="metades">Meta description</label>
+                        <br>
+                        <input class="form-control" type="text" name="metades" placeholder="Type Meta description">
+                        <br>
 
-            <br><br><br><br>
+                    </div>
+                    <button class="btn btn-primary" type="submit" name="button">Publish</button>
+                </form>
 
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const specificationsContainer = document.getElementById("specifications-container");
+                        const addSpecificationButton = document.getElementById("add-specification");
 
+                        function addSpecificationInput() {
+                            const newSpecificationInput = document.createElement("div");
+                            newSpecificationInput.className = "specification-input";
+                            newSpecificationInput.innerHTML = `
+                    <label class="label">Specification ${specificationsContainer.children.length + 1}</label>
+                    <input class="form-control" type="text" name="specifications[]" placeholder="Specification ${specificationsContainer.children.length + 1}" />
+                    <button type="button" class="remove-specification btn btn-danger" style="margin: 5px;">Remove</button>
+                    `;
+                            specificationsContainer.appendChild(newSpecificationInput);
+                        }
 
+                        function removeSpecificationInput(event) {
+                            const specificationInput = event.target.closest(".specification-input");
+                            if (specificationInput) {
+                                specificationsContainer.removeChild(specificationInput);
+                                const specificationInputs = specificationsContainer.querySelectorAll(".specification-input");
+                                specificationInputs.forEach((input, index) => {
+                                    const label = input.querySelector("label");
+                                    const inputField = input.querySelector("input");
+                                    label.textContent = `Specification ${index + 1}`;
+                                    inputField.placeholder = `Specification ${index + 1}`;
+                                });
+                            }
+                        }
 
-            <h2 style="align-items: center; text-align: center;">Features</h2>
-            <div id="feature-container">
-                <!-- Initial specification input -->
-                <div class="feature-input">
-                    <label class="label">Feature 1</label>
-                    <input class="form-control" type="text" name="features[]" placeholder="Feature 1" />
-                    <button type="button" class="remove-feature btn btn-danger" style="margin: 5px;">Remove</button>
-                </div>
-            </div>
-            <button type="button" id="add-feature" class="btn btn-success" style="margin: 5px;">Add Features</button>
-
-            <!-- Add more feature fields as needed -->
-
-            <br>
-            <br>
-            <br>
-
-            <h2 style="align-items: center; text-align: center;">Youtube Video link</h2>
-            <!-- YouTube Link -->
-            <label class="label">YouTube video key</label>
-            <input class="form-control" type="text" name="youtube" placeholder="YouTube Link" />
-
-
-            <br>
-            <br>
-            <br>
-
-            <h2 style="align-items: center; text-align: center;">Map Data </h2>
-            <!-- Map Coordinates -->
-
-            <label class="label">Latitude</label>
-            <input class="form-control" type="text" name="mapV" placeholder="Latitude" />
-
-
-            <label class="label">Longitude</label>
-            <input class="form-control" type="text" name="mapH" placeholder="Longitude" />
-
-
-
-
-            <br>
-            <br>
-            <br>
-            <h2 style="align-items: center; text-align: center;">Type of Project</h2>
-            <!-- Type -->
-            <label class="label">Type</label>
-            <select class="form-control" name="type" required>
-                <option value="">Select Type</option>
-                <option value="Residential">Residential</option>
-                <option value="Commercial">Commercial</option>
-            </select>
-
-
-            <br>
-            <br>
-            <br>
-            <h2 style="align-items: center; text-align: center;">Images of project</h2>
-            <!-- Images (Multiple File Upload) -->
-            <label class="label">Images</label>
-            <input type="file" name="image" accept="image/*" multiple />
-
-            <br>
-            <br>
-            <label class="label" for="metatitle">Meta title</label>
-            <br>
-            <input class="form-control" type="text" name="metatitle" placeholder="Type Meta Title">
-            <br>
-            <br>
-            <label class="label" for="metades">Meta description</label>
-            <br>
-            <input class="form-control" type="text" name="metades" placeholder="Type Meta description">
-            <br>
-
-        </div>
-        <button class="btn btn-primary" type="submit" name="button">Publish</button>
-    </form>
-
-
-
-    <script>
-
-        document.addEventListener("DOMContentLoaded", function () {
-            const specificationsContainer = document.getElementById("specifications-container");
-            const addSpecificationButton = document.getElementById("add-specification");
-
-            // Function to add a new specification input field
-            function addSpecificationInput() {
-                const newSpecificationInput = document.createElement("div");
-                newSpecificationInput.className = "specification-input";
-                newSpecificationInput.innerHTML = `
-            <label class="label">Specification ${specificationsContainer.children.length + 1}</label>
-            <input class="form-control" type="text" name="specifications[]" placeholder="Specification ${specificationsContainer.children.length + 1}" />
-            <button type="button" class="remove-specification btn btn-danger"
-                        style="margin: 5px;">Remove</button>
-            `;
-                specificationsContainer.appendChild(newSpecificationInput);
-            }
-
-            // Function to remove a specification input field
-            function removeSpecificationInput(event) {
-                const specificationInput = event.target.closest(".specification-input");
-                if (specificationInput) {
-                    specificationsContainer.removeChild(specificationInput);
-                    // Update the labels and placeholders of remaining input fields
-                    const specificationInputs = specificationsContainer.querySelectorAll(".specification-input");
-                    specificationInputs.forEach((input, index) => {
-                        const label = input.querySelector("label");
-                        const inputField = input.querySelector("input");
-                        label.textContent = `Specification ${index + 1}`;
-                        inputField.placeholder = `Specification ${index + 1}`;
+                        addSpecificationButton.addEventListener("click", addSpecificationInput);
+                        specificationsContainer.addEventListener("click", (event) => {
+                            if (event.target.classList.contains("remove-specification")) {
+                                removeSpecificationInput(event);
+                            }
+                        });
                     });
-                }
-            }
+                </script>
 
-            // Event listeners
-            addSpecificationButton.addEventListener("click", addSpecificationInput);
-            specificationsContainer.addEventListener("click", (event) => {
-                if (event.target.classList.contains("remove-specification")) {
-                    removeSpecificationInput(event);
-                }
-            });
-        });
-    </script>
+                <script>
+                    function addFeature() {
+                        const featureContainer = document.getElementById("feature-container");
+                        const featureInput = document.createElement("div");
+                        featureInput.classList.add("feature-input");
 
-    <script>
-        // Function to add a new feature input
-        function addFeature() {
-            const featureContainer = document.getElementById("feature-container");
-            const featureInput = document.createElement("div");
-            featureInput.classList.add("feature-input");
+                        const featureNumber = featureContainer.getElementsByClassName("feature-input").length + 1;
 
-            const featureNumber = featureContainer.getElementsByClassName("feature-input").length + 1;
+                        featureInput.innerHTML = `
+                        <label class="label">Feature ${featureNumber}</label>
+                        <input class="form-control" type="text" name="features[]" placeholder="Feature ${featureNumber}" />
+                        <button type="button" class="remove-feature btn btn-danger" style="margin: 5px;">Remove</button>
+                    `;
 
-            featureInput.innerHTML = `
-                <label class="label">Feature ${featureNumber}</label>
-                <input class="form-control" type="text" name="features[]" placeholder="Feature ${featureNumber}" />
-                <button type="button" class="remove-feature btn btn-danger"
-                        style="margin: 5px;">Remove</button>
-            `;
+                        featureContainer.appendChild(featureInput);
+                    }
 
-            featureContainer.appendChild(featureInput);
-        }
+                    function removeFeatureInput(event) {
+                        const featureInput = event.target.closest(".feature-input");
+                        if (featureInput) {
+                            featureInput.remove();
+                            const featureInputs = document.querySelectorAll(".feature-input");
+                            featureInputs.forEach((input, index) => {
+                                const label = input.querySelector("label");
+                                const inputField = input.querySelector("input");
+                                label.textContent = `Feature ${index + 1}`;
+                                inputField.placeholder = `Feature ${index + 1}`;
+                            });
+                        }
+                    }
 
-        // Function to remove a feature input
-        function removeFeatureInput(event) {
-            const featureInput = event.target.closest(".feature-input");
-            if (featureInput) {
-                featureInput.remove();
+                    document.getElementById("add-feature").addEventListener("click", addFeature);
 
-                // Update the labels and placeholders of remaining feature input fields
-                const featureInputs = document.querySelectorAll(".feature-input");
-                featureInputs.forEach((input, index) => {
-                    const label = input.querySelector("label");
-                    const inputField = input.querySelector("input");
-                    label.textContent = `Feature ${index + 1}`;
-                    inputField.placeholder = `Feature ${index + 1}`;
-                });
-            }
-        }
+                    document.addEventListener("click", function (event) {
+                        if (event.target && event.target.classList.contains("remove-feature")) {
+                            removeFeatureInput(event);
+                        }
+                    });
+                </script>
+            </main>
+    </div>
+</body>
 
-        // Add event listener to the "Add Feature" button
-        document.getElementById("add-feature").addEventListener("click", addFeature);
-
-        // Add event listener to dynamically added "Remove Feature" buttons
-        document.addEventListener("click", function (event) {
-            if (event.target && event.target.classList.contains("remove-feature")) {
-                removeFeatureInput(event);
-            }
-        });
-    </script>
+</html>

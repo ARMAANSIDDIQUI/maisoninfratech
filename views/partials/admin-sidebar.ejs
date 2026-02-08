@@ -1,0 +1,32 @@
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h3>Maison Admin</h3>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a href="/dasboard" class="<%= (page === 'dashboard') ? 'active' : '' %>"><i class="fas fa-home"></i>
+                Dashboard</a></li>
+        <li><a href="/" target="_blank"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+        <li><a href="/compose" class="<%= (page === 'compose') ? 'active' : '' %>"><i class="fas fa-plus-circle"></i>
+                Add Project</a></li>
+        <li><a href="/edit-projects" class="<%= (page === 'edit-projects') ? 'active' : '' %>"><i
+                    class="fas fa-edit"></i> Edit Projects</a></li>
+        <li><a href="/delete-projects" class="<%= (page === 'delete-projects') ? 'active' : '' %>"><i
+                    class="fas fa-trash-alt"></i> Delete Project</a></li>
+        <li><a href="/mails" class="<%= (page === 'mails') ? 'active' : '' %>"><i class="fas fa-envelope"></i> Check
+                Mails</a></li>
+        <li><a href="/blog-list" class="<%= (page === 'blogs') ? 'active' : '' %>"><i class="fas fa-blog"></i> Blogs</a>
+        </li>
+        <li><a href="/upload-about-images" class="<%= (page === 'about-images') ? 'active' : '' %>"><i
+                    class="fas fa-images"></i> About Images</a></li>
+        <li><a href="/testimonials" class="<%= (page === 'testimonials') ? 'active' : '' %>"><i
+                    class="fas fa-quote-right"></i> Testimonials</a></li>
+        <li>
+            <form action="/logout" method="post" style="display: inline;">
+                <button type="submit"
+                    style="background:none; border:none; color:#bdc3c7; width:100%; text-align:left; padding: 15px 25px; cursor: pointer; font-size: 1rem; transition: all 0.3s; font-family: inherit;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        </li>
+    </ul>
+</nav>
