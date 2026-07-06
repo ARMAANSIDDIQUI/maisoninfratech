@@ -18,6 +18,8 @@ const Form = require("./models/formdb.js");
 const About = require("./models/about.js");
 const Testi = require("./models/testimonials.js")
 const Blog = require("./models/blog.js")
+const path = require("path");
+app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 app.use(bodyParser.urlencoded({ extended: true }));
