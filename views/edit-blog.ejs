@@ -35,6 +35,7 @@
                         <div class="mb-3">
                             <label for="image" class="form-label">Image</label>
                             <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <input type="hidden" name="existingImage" value="<%= blog.image %>">
                         </div>
                         <% blog.content.forEach((content, index)=> { %>
                             <div class="mb-3">

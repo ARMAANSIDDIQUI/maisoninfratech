@@ -365,7 +365,7 @@ app.post("/logout", function (req, res) {
 // =========================================compose project route====================================================
 
 
-app.post("/compose", upload.array("image", 10), function (req, res) {
+app.post("/compose", requireAuth, upload.array("image", 10), function (req, res) {
   // Check if files were uploaded
   if (!req.files) {
     return res.status(400).send("Please upload at least one image.");
@@ -498,7 +498,7 @@ app.get("/edit-projects", requireAuth, function (req, res) {
 
 
 // Route to increment signature value of a post
-app.post("/makeTop/:postId", (req, res) => {
+app.post("/makeTop/:postId", requireAuth, (req, res) => {
   const postId = req.params.postId;
   // Find the post by ID and update its signature value
   Post.findByIdAndUpdate(postId, { $inc: { signature: 1 } })
@@ -511,7 +511,7 @@ app.post("/makeTop/:postId", (req, res) => {
     });
 });
 
-app.post('/listProject/:postId', async (req, res) => {
+app.post('/listProject/:postId', requireAuth, async (req, res) => {
   const postId = req.params.postId;
   try {
     // Find the project by ID and update its state to true (listed)
@@ -562,7 +562,7 @@ app.get('/projects/search', async (req, res) => {
 
 
 
-app.post('/delistProject/:postId', async (req, res) => {
+app.post('/delistProject/:postId', requireAuth, async (req, res) => {
   const postId = req.params.postId;
   try {
     // Find the project by ID and update its state to false (delisted)
@@ -1160,3 +1160,5 @@ app.post("/delete-blog/:blogId", requireAuth, async (req, res) => {
 app.listen(3000, function () {
   console.log("Server started on port 3000");
 });
+
+module.exports = app;

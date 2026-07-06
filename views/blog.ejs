@@ -208,35 +208,21 @@
                                                                 <div class="elementor-widget-container">
 
                                                                     <p style="text-align: justify;"><span><span>
-                                                                                <%=content[0]%>
+                                                                        <%=content[0]%>
+                                                                    </span></span></p> <br>
+                                                                    
+                                                                    <% for(let i = 1; i < headings.length; i++) { %>
+                                                                        <% if(headings[i]) { %>
+                                                                            <div class="widget-seprator-heading">
+                                                                                <h2 class="sec-title"> <%=headings[i]%></h2>
+                                                                            </div>
+                                                                        <% } %>
+                                                                        <% if(content[i]) { %>
+                                                                            <p style="text-align: justify;"><span><span>
+                                                                                <%=content[i]%>
                                                                             </span></span></p> <br>
-                                                                    <div class="widget-seprator-heading">
-                                                                        <h2 class="sec-title"> <%=headings[1]%></h2>
-                                                                    </div>
-                                                                    <p style="text-align: justify;"><span><span>
-                                                                        <%=content[1]%>
-                                                                    </span></span></p> <br>
-                                                                    <div class="widget-seprator-heading">
-                                                                        <h2 class="sec-title"> <%=headings[2]%></h2>
-                                                                    </div>
-
-                                                                    <p style="text-align: justify;"><span><span>
-                                                                        <%=content[2]%>
-                                                                    </span></span></p> <br>
-                                                                    <div class="widget-seprator-heading">
-                                                                        <h2 class="sec-title"> <%=headings[3]%></h2>
-                                                                    </div>
-
-                                                                    <p style="text-align: justify;"><span><span>
-                                                                        <%=content[3]%>
-                                                                    </span></span></p> <br>
-                                                                    <div class="widget-seprator-heading">
-                                                                        <h2 class="sec-title"> <%=headings[4]%></h2>
-                                                                    </div>
-
-                                                                    <p style="text-align: justify;"><span><span>
-                                                                        <%=content[4]%>
-                                                                    </span></span></p> <br>
+                                                                        <% } %>
+                                                                    <% } %>
 
                                                                 </div>
                                                             </div>
@@ -256,6 +242,14 @@
                                                                 data-settings="{&quot;youtube_url&quot;:&quot;https:\/\/www.youtube.com\/watch?v=MEnVtH3j1AI&quot;,&quot;loop&quot;:&quot;yes&quot;,&quot;video_type&quot;:&quot;youtube&quot;,&quot;controls&quot;:&quot;yes&quot;,&quot;aspect_ratio&quot;:&quot;169&quot;}"
                                                                 data-widget_type="video.default">
                                                                 <div class="elementor-widget-container">
+                                                                    <% 
+                                                                        let ytId = youtube;
+                                                                        if (ytId && ytId.includes('v=')) {
+                                                                            ytId = ytId.split('v=')[1].split('&')[0];
+                                                                        } else if (ytId && ytId.includes('youtu.be/')) {
+                                                                            ytId = ytId.split('youtu.be/')[1].split('?')[0];
+                                                                        }
+                                                                    %>
                                                                     <div
                                                                         class="elementor-wrapper elementor-fit-aspect-ratio elementor-open-inline">
                                                                         <iframe class="elementor-video" frameborder="0"
@@ -263,7 +257,7 @@
                                                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                                                             title="Dwarka Expressway New Projects Details Luxury Flats In Gurgaon 8888-782-782"
                                                                             width="640" height="360"
-                                                                            src="https://www.youtube.com/embed/<%=youtube%>?controls=1&amp;rel=0&amp;playsinline=0&amp;modestbranding=0&amp;autoplay=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fwww.urbanplus.co.in&amp;widgetid=1"
+                                                                            src="https://www.youtube.com/embed/<%=ytId%>?controls=1&amp;rel=0&amp;playsinline=0&amp;modestbranding=0&amp;autoplay=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fwww.urbanplus.co.in&amp;widgetid=1"
                                                                             id="widget2"
                                                                             data-gtm-yt-inspected-6="true"></iframe>
                                                                     </div>

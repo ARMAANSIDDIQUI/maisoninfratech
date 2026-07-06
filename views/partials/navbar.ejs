@@ -77,10 +77,13 @@
     <script>
         window.addEventListener('scroll', function () {
             const header = document.querySelector('.header');
+            const logoImg = document.querySelector('.header .logo a img');
             if (window.scrollY > 50) {
                 header.classList.add('scrolled');
+                if (logoImg) logoImg.src = '/images/logoblack.png';
             } else {
                 header.classList.remove('scrolled');
+                if (logoImg) logoImg.src = '/images/logo.png';
             }
         });
     </script>
