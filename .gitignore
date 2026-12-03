@@ -8,7 +8,13 @@ lerna-debug.log*
 .pnpm-debug.log*
 
 #upload folder ignores here
-public/uploads/
+backend/uploads/
+backend/node_modules/
+frontend/node_modules/
+frontend/.wrangler/
+frontend/src/generated-views/
+.dev.vars
+.dev.vars.*
 
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
