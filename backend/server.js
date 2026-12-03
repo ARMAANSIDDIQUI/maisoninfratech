@@ -19,21 +19,23 @@ const { signToken, requireAuth } = require("./middleware/auth");
 const app = express();
 
 // CORS setup
-const localOrigins = [
+const defaultOrigins = [
+  "https://maisoninfratech.in",
+  "https://www.maisoninfratech.in",
   "http://localhost:8787",
   "http://127.0.0.1:8787",
   "http://localhost:3000",
 ];
 const configuredOrigins = (process.env.FRONTEND_URL || "")
   .split(",")
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
 const corsOptions =
   configuredOrigins.length > 0
     ? {
         origin(origin, callback) {
-          if (!origin || configuredOrigins.includes(origin) || localOrigins.includes(origin)) {
+          if (!origin || configuredOrigins.includes(origin) || defaultOrigins.includes(origin)) {
             return callback(null, true);
           }
           return callback(new Error("Not allowed by CORS"));

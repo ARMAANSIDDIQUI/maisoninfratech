@@ -16,7 +16,7 @@ Decoupled monorepo with:
 ### Environment Variables
 - `MONGO_URI` — MongoDB Atlas connection string
 - `SESSION_SECRET` (or `JWT_SECRET`) — secret used to sign admin Bearer tokens
-- `FRONTEND_URL` — Cloudflare Worker frontend URL (comma-separated if multiple)
+- `FRONTEND_URL` — Frontend URL(s), e.g. `https://maisoninfratech.in,https://www.maisoninfratech.in` (`maisoninfratech.in` and `www.maisoninfratech.in` are also allowed by default)
 - `EMAIL_HOST` — SMTP host
 - `EMAIL_PORT` — SMTP port (e.g. `587`)
 - `EMAIL_USER` — SMTP username / sender address
