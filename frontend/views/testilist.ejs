@@ -33,7 +33,7 @@
                     <% testimonials.forEach(testimonial=> { %>
                         <div class="card" style="margin-bottom: 20px;">
                             <div class="card-body">
-                                <img src="/uploads/<%= testimonial.image %>" class="img-fluid"
+                                <img src="<%= String(testimonial.image || '').startsWith('http') ? testimonial.image : '/uploads/' + (testimonial.image || '') %>" class="img-fluid"
                                     style="max-height: 200px; margin-bottom: 10px;">
                                 <h5 class="card-title">
                                     <%= testimonial.name %>

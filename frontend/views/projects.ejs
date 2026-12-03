@@ -142,7 +142,7 @@
                                             <div class="main-data">
                                                 <div class="img-data">
                                                     <a class="clr-black" href="/posts/<%=post._id%>">
-                                                        <img src="/uploads/<%= post.images[0] %>"
+                                                        <img src="<%= String(post.images[0] || '').startsWith('http') ? post.images[0] : '/uploads/' + (post.images[0] || '') %>"
                                                             alt="Project Image - <%= post.title %>" />
                                                     </a>
                                                 </div>

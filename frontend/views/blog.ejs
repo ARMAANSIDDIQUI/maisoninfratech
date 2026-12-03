@@ -116,7 +116,7 @@
 
                                         <div class="slider-images">
                                             
-                                                <img src="/uploads/<%= image %>" alt="Image"
+                                                <img src="<%= String(image || '').startsWith('http') ? image : '/uploads/' + (image || '') %>" alt="Image"
                                                     class="slider-image"
                                                     style="max-height: 500px;">
                         
@@ -309,7 +309,7 @@
                                                             <div class="img-data">
                                                                 <div class="my-prop-img p-relative">
                                                                     <a href="/blogs/<%=blog._id%>"><img
-                                                                            src="/uploads/<%= blog.image %>"
+                                                                            src="<%= String(blog.image || '').startsWith('http') ? blog.image : '/uploads/' + (blog.image || '') %>"
                                                                             alt="" class="img-fluid"></a>
                                                                     <div class="img-overlay"></div>
                                                                 </div>
@@ -373,7 +373,7 @@
                                         <% for (const blog of recentBlogs) { %>
                                             <li>
                                                 <div class="recently-added-img"><a href="/blogs/<%=blog._id%>">
-                                                        <img class="img-fluid" src="/uploads/<%= blog.image %>"
+                                                        <img class="img-fluid" src="<%= String(blog.image || '').startsWith('http') ? blog.image : '/uploads/' + (blog.image || '') %>"
                                                             alt="">
                                                     </a>
                                                 </div>

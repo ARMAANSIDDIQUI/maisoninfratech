@@ -27,7 +27,7 @@
                     <ul class="list-group">
                         <% images.forEach(function(image) { %>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <img src="/uploads/<%= image.image %>" alt="Uploaded Image"
+                                <img src="<%= String(image.image || '').startsWith('http') ? image.image : '/uploads/' + (image.image || '') %>" alt="Uploaded Image"
                                     style="max-width: 200px; max-height: 200px;">
                                 <form action="/delete-about-image/<%= image._id %>" method="post">
                                     <button type="submit" class="btn btn-danger">Delete</button>

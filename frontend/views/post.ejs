@@ -37,7 +37,7 @@
 
                                         <div class="slider-images">
                                             <% images.forEach(function(image, index) { %>
-                                                <img src="/uploads/<%= image %>" alt="Image <%= index + 1 %>"
+                                                <img src="<%= String(image || '').startsWith('http') ? image : '/uploads/' + (image || '') %>" alt="Image <%= index + 1 %>"
                                                     class="slider-image <%= index === 0 ? 'active' : '' %>"
                                                     style="max-height: 500px;">
                                                 <% }); %>
@@ -64,7 +64,7 @@
 
                                         <div class="preview-images">
                                             <% images.forEach(function(image, index) { %>
-                                                <img src="/uploads/<%= image %>" alt="Image <%= index + 1 %>"
+                                                <img src="<%= String(image || '').startsWith('http') ? image : '/uploads/' + (image || '') %>" alt="Image <%= index + 1 %>"
                                                     class="preview-image <%= index === 0 ? 'active' : '' %>">
                                                 <% }); %>
                                         </div>
@@ -328,7 +328,7 @@
                                                             <div class="img-data">
                                                                 <div class="my-prop-img p-relative">
                                                                     <a href="/posts/<%=project._id%>"><img
-                                                                            src="/uploads/<%= project.images[0] %>"
+                                                                            src="<%= String(project.images[0] || '').startsWith('http') ? project.images[0] : '/uploads/' + (project.images[0] || '') %>"
                                                                             alt="" class="img-fluid"></a>
                                                                     <div class="img-overlay"></div>
                                                                 </div>
@@ -422,7 +422,7 @@
                                         <% for (const project of recentProjects) { %>
                                             <li>
                                                 <div class="recently-added-img"><a href="/posts/<%=project._id%>">
-                                                        <img class="img-fluid" src="/uploads/<%= project.images[0] %>"
+                                                        <img class="img-fluid" src="<%= String(project.images[0] || '').startsWith('http') ? project.images[0] : '/uploads/' + (project.images[0] || '') %>"
                                                             alt="">
                                                     </a>
                                                 </div>

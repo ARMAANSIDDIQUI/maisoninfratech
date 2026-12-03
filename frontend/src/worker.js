@@ -155,8 +155,12 @@ export default {
         });
       }
 
-      // Proxy uploaded media from backend
+      // Proxy legacy uploaded media from backend (or redirect direct URLs)
       if (method === "GET" && pathname.startsWith("/uploads/")) {
+        const rest = pathname.slice("/uploads/".length);
+        if (rest.startsWith("http://") || rest.startsWith("https://")) {
+          return redirect(rest, 302);
+        }
         const upstream = await fetch(`${getBackendUrl(env)}${pathname}`);
         if (!upstream.ok) {
           return new Response("Not Found", { status: upstream.status });

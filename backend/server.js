@@ -15,6 +15,7 @@ const Testi = require("./models/testimonials");
 const Blog = require("./models/blog");
 const Admin = require("./models/admin");
 const { signToken, requireAuth } = require("./middleware/auth");
+const { uploadImage, deleteImage } = require("./utils/cloudinary");
 
 const app = express();
 
@@ -57,22 +58,16 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-// Uploads storage & static serving
+// Legacy local uploads static serving (for any older filename-based assets) + memory upload for Cloudinary
 const uploadsDir = path.join(__dirname, "uploads");
-fs.mkdirSync(uploadsDir, { recursive: true });
-app.use("/uploads", express.static(uploadsDir));
+if (fs.existsSync(uploadsDir)) {
+  app.use("/uploads", express.static(uploadsDir));
+}
 
-const storage = multer.diskStorage({
-  destination(req, file, cb) {
-    cb(null, uploadsDir);
-  },
-  filename(req, file, cb) {
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    cb(null, uniqueSuffix + "-" + file.originalname);
-  },
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 15 * 1024 * 1024 },
 });
-
-const upload = multer({ storage });
 
 function toArray(val) {
   if (val === undefined || val === null) return [];
@@ -272,18 +267,22 @@ app.post("/api/admin/about-images", requireAuth, upload.single("image"), async (
     if (!req.file) {
       return res.status(400).json({ error: "Please upload an image." });
     }
-    const aboutData = new About({ image: req.file.filename });
+    const imageUrl = await uploadImage(req.file, "about");
+    const aboutData = new About({ image: imageUrl });
     const saved = await aboutData.save();
     res.status(201).json({ image: saved });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Internal Server Error" });
+    res.status(500).json({ error: err.message || "Internal Server Error" });
   }
 });
 
 app.delete("/api/admin/about-images/:imageId", requireAuth, async (req, res) => {
   try {
-    await About.findByIdAndDelete(req.params.imageId);
+    const deleted = await About.findByIdAndDelete(req.params.imageId);
+    if (deleted && deleted.image) {
+      await deleteImage(deleted.image, uploadsDir);
+    }
     res.json({ success: true });
   } catch (err) {
     console.error(err);
@@ -340,7 +339,7 @@ app.post("/api/admin/projects", requireAuth, upload.array("image", 10), async (r
     const features = toArray(
       req.body.features !== undefined ? req.body.features : req.body["features[]"]
     );
-    const imageFilenames = req.files.map((file) => file.filename);
+    const imageUrls = await Promise.all(req.files.map((file) => uploadImage(file, "projects")));
 
     const highestPost = await Post.findOne({}, {}, { sort: { signature: -1 } }).exec();
     const highestSignature = highestPost ? highestPost.signature || 0 : 0;
@@ -359,14 +358,14 @@ app.post("/api/admin/projects", requireAuth, upload.array("image", 10), async (r
       metatitle,
       metades,
       signature: highestSignature + 1,
-      images: imageFilenames,
+      images: imageUrls,
     });
 
     const saved = await post.save();
     res.status(201).json({ project: saved });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Internal Server Error" });
+    res.status(500).json({ error: err.message || "Internal Server Error" });
   }
 });
 
@@ -379,7 +378,7 @@ app.put("/api/admin/projects/:projectId", requireAuth, upload.array("image", 10)
     delete updatedData["existingImages[]"];
 
     if (req.files && req.files.length > 0) {
-      updatedData.images = req.files.map((file) => file.filename);
+      updatedData.images = await Promise.all(req.files.map((file) => uploadImage(file, "projects")));
     } else {
       const existingImages = toArray(
         req.body.existingImages !== undefined ? req.body.existingImages : req.body["existingImages[]"]
@@ -470,14 +469,7 @@ app.post("/api/admin/projects/:projectId/delete", requireAuth, async (req, res) 
     }
 
     if (Array.isArray(deletedProject.images)) {
-      deletedProject.images.forEach((image) => {
-        const imagePath = path.join(uploadsDir, image);
-        fs.unlink(imagePath, (err) => {
-          if (err) {
-            console.error(err);
-          }
-        });
-      });
+      await Promise.all(deletedProject.images.map((image) => deleteImage(image, uploadsDir)));
     }
 
     res.json({ success: true });
@@ -562,17 +554,18 @@ app.post("/api/admin/testimonials", requireAuth, upload.single("image"), async (
       return res.status(400).json({ error: "Please upload the image" });
     }
     const { name, designation, company, message } = req.body;
+    const imageUrl = await uploadImage(req.file, "testimonials");
     const testimonial = await Testi.create({
       name,
       Designation: designation,
-      image: req.file.filename,
+      image: imageUrl,
       company,
       message,
     });
     res.status(201).json({ testimonial });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Server error" });
+    res.status(500).json({ error: err.message || "Server error" });
   }
 });
 
@@ -587,7 +580,7 @@ app.put("/api/admin/testimonials/:id", requireAuth, upload.single("image"), asyn
       state: state === true || state === "true" || state === "1" || state === 1,
     };
     if (req.file) {
-      updateFields.image = req.file.filename;
+      updateFields.image = await uploadImage(req.file, "testimonials");
     }
 
     const testimonial = await Testi.findByIdAndUpdate(req.params.id, updateFields, {
@@ -599,13 +592,16 @@ app.put("/api/admin/testimonials/:id", requireAuth, upload.single("image"), asyn
     res.status(200).json({ testimonial });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Internal Server Error" });
+    res.status(500).json({ error: err.message || "Internal Server Error" });
   }
 });
 
 app.delete("/api/admin/testimonials/:id", requireAuth, async (req, res) => {
   try {
-    await Testi.findByIdAndDelete(req.params.id);
+    const deleted = await Testi.findByIdAndDelete(req.params.id);
+    if (deleted && deleted.image) {
+      await deleteImage(deleted.image, uploadsDir);
+    }
     res.json({ message: "Testimonial deleted successfully" });
   } catch (err) {
     console.error(err);
@@ -678,18 +674,20 @@ app.post("/api/admin/blogs", requireAuth, upload.single("image"), async (req, re
       req.body.content !== undefined ? req.body.content : req.body["content[]"]
     );
 
+    const imageUrl = await uploadImage(req.file, "blogs");
+
     const blog = new Blog({
       title,
       content,
       youtube,
       headings,
-      image: req.file.filename,
+      image: imageUrl,
     });
     const saved = await blog.save();
     res.status(201).json({ blog: saved });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Internal Server Error" });
+    res.status(500).json({ error: err.message || "Internal Server Error" });
   }
 });
 
@@ -711,7 +709,7 @@ app.put("/api/admin/blogs/:blogId", requireAuth, upload.single("image"), async (
     };
 
     if (req.file) {
-      updatedData.image = req.file.filename;
+      updatedData.image = await uploadImage(req.file, "blogs");
     } else if (existingImage) {
       updatedData.image = existingImage;
     }
@@ -725,7 +723,7 @@ app.put("/api/admin/blogs/:blogId", requireAuth, upload.single("image"), async (
     res.json({ blog: updatedBlog });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Internal Server Error" });
+    res.status(500).json({ error: err.message || "Internal Server Error" });
   }
 });
 
@@ -734,6 +732,9 @@ app.delete("/api/admin/blogs/:blogId", requireAuth, async (req, res) => {
     const deletedBlog = await Blog.findByIdAndDelete(req.params.blogId);
     if (!deletedBlog) {
       return res.status(404).json({ error: "Blog not found" });
+    }
+    if (deletedBlog.image) {
+      await deleteImage(deletedBlog.image, uploadsDir);
     }
     res.status(200).json({ success: true });
   } catch (err) {

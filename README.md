@@ -17,6 +17,7 @@ Decoupled monorepo with:
 - `MONGO_URI` — MongoDB Atlas connection string
 - `SESSION_SECRET` (or `JWT_SECRET`) — secret used to sign admin Bearer tokens
 - `FRONTEND_URL` — Frontend URL(s), e.g. `https://maisoninfratech.in,https://www.maisoninfratech.in` (`maisoninfratech.in` and `www.maisoninfratech.in` are also allowed by default)
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (or `CLOUDINARY_URL`) — Cloudinary credentials for persistent image uploads
 - `EMAIL_HOST` — SMTP host
 - `EMAIL_PORT` — SMTP port (e.g. `587`)
 - `EMAIL_USER` — SMTP username / sender address

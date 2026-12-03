@@ -223,7 +223,7 @@
                             <div class="swiper-wrapper">
                                 <% images.forEach((image, index)=> { %>
                                     <div class="swiper-slide">
-                                        <img src="/uploads/<%= image %>" alt="About Image <%= index + 1 %>"
+                                        <img src="<%= String(image || '').startsWith('http') ? image : '/uploads/' + (image || '') %>" alt="About Image <%= index + 1 %>"
                                             class="img-fluid">
                                     </div>
                                     <% }) %>

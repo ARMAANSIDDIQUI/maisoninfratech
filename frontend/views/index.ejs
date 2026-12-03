@@ -337,7 +337,7 @@
                                 <div class="main-data">
                                     <div class="img-data">
                                         <a class="clr-black" href="/posts/<%=post._id%>">
-                                            <img src="/uploads/<%= post.images[0] %>"
+                                            <img src="<%= String(post.images[0] || '').startsWith('http') ? post.images[0] : '/uploads/' + (post.images[0] || '') %>"
                                                 alt="<%=post.title%> - Real Estate Project in Gurgaon" />
                                         </a>
                                     </div>
@@ -441,7 +441,7 @@
                 <div class="swiper-wrapper">
                     <% aboutImages.forEach((image, index)=> { %>
                         <div class="swiper-slide">
-                            <img src="/uploads/<%= image %>" alt="About Image <%= index + 1 %>" class="img-fluid">
+                            <img src="<%= String(image || '').startsWith('http') ? image : '/uploads/' + (image || '') %>" alt="About Image <%= index + 1 %>" class="img-fluid">
                         </div>
                         <% }) %>
                             <div class="swiper-pagination"></div>
