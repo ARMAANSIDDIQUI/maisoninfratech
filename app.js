@@ -25,6 +25,10 @@ app.set("view engine", "ejs");
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
+app.get("/health", (req, res) => {
+  res.status(200).send("ok");
+});
+
 const sessionSecret = process.env.SESSION_SECRET;
 app.use(
   session({
@@ -57,9 +61,12 @@ function requireAuth(req, res, next) {
   }
 }
 
+const uploadsDir = path.join(__dirname, "public", "uploads");
+fs.mkdirSync(uploadsDir, { recursive: true });
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "public/uploads"); // Set the destination folder for uploaded files
+    cb(null, uploadsDir); // Set the destination folder for uploaded files
   },
   filename: function (req, file, cb) {
     // Set the filename to be unique (e.g., timestamp + original name)
@@ -1159,8 +1166,9 @@ app.post("/delete-blog/:blogId", requireAuth, async (req, res) => {
 
 // ...
 
-app.listen(3000, function () {
-  console.log("Server started on port 3000");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, function () {
+  console.log(`Server started on port ${PORT}`);
 });
 
 module.exports = app;
